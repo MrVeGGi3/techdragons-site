@@ -1,0 +1,13 @@
+# Docs e vault ficam em repositório privado separado
+docs/
+.obsidian/
+.trash/
+
+# Python / saídas
+__pycache__/
+*.pyc
+.venv/
+media-output/
+
+# Site gerado
+_site/
