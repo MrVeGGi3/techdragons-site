@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{# docs: Pagina de Jogo. Sem embed: trailer e "jogar" são só links. #}
+{% block main %}
+<article class="jogo">
+  <header class="jogo-topo">
+    {{ m.capa(game, lazy=false, sizes="(min-width: 68rem) 66rem, 100vw") }}
+    <h1>{{ game.title }}</h1>
+    <p class="jogo-tagline">{{ t(game.tagline) }}</p>
+    <p class="texto">{{ t(game.description) }}</p>
+    {{ m.botoes_jogo(game) }}
+    {% if game.trailer %}
+    <p><a href="{{ game.trailer }}">{{ ui.trailer }}</a></p>
+    {% endif %}
+  </header>
+
+  <div class="jogo-colunas">
+    <section aria-labelledby="titulo-fatos">
+      <h2 id="titulo-fatos">{{ ui.fatos }}</h2>
+      <dl class="fatos">
+        <dt>{{ ui.plataformas }}</dt>
+        <dd>{% for p in game.platforms %}{{ plataforma(p) }}{% if not loop.last %} · {% endif %}{% endfor %}</dd>
+        {% if game.status == "lancado" %}
+        <dt>{{ ui.lancamento }}</dt>
+        <dd>{{ lancamento(game) }}</dd>
+        {% else %}
+        <dt>Status</dt>
+        <dd>{{ ui.em_desenvolvimento }}</dd>
+        {% endif %}
+        {% if game.version %}
+        <dt>{{ ui.versao }}</dt>
+        <dd>{{ game.version.number }} ({{ game.version.year }})</dd>
+        {% endif %}
+        <dt>{{ ui.engine }}</dt>
+        <dd>{{ game.engine }}</dd>
+        <dt>{{ ui.preco }}</dt>
+        <dd>{{ preco(game.price) }}</dd>
+        {% if game.genres %}
+        <dt>{{ ui.generos }}</dt>
+        <dd>{{ t(game.genres) | join(", ") }}</dd>
+        {% endif %}
+        {% if game.rating %}
+        <dt>{{ ui.classificacao }}</dt>
+        <dd>{{ game.rating.age }} {{ ui.anos }}{% if game.rating.source == "autoclassificacao" %} ({{ ui.autoclassificacao }}){% endif %}</dd>
+        {% endif %}
+      </dl>
+    </section>
+
+    {% if game.features %}
+    <section aria-labelledby="titulo-destaques">
+      <h2 id="titulo-destaques">{{ ui.destaques }}</h2>
+      <ul class="lista">
+        {% for f in t(game.features) %}<li>{{ f }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+
+  {% if game.controls %}
+  <section aria-labelledby="titulo-controles">
+    <h2 id="titulo-controles">{{ ui.controles }}</h2>
+    <ul class="controles">
+      {% for c in t(game.controls).split(" · ") %}<li>{{ c }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if game.screenshots %}
+  <section aria-labelledby="titulo-imagens">
+    <h2 id="titulo-imagens">{{ ui.screenshots }}</h2>
+    <ul class="galeria">
+      {% for shot in game.screenshots %}
+      {% set s = picture(shot, [640, 1280, 1920]) %}
+      <li>
+        <a href="{{ s.src }}">
+          <img src="{{ s.src }}" srcset="{{ s.srcset }}"
+               sizes="(min-width: 44rem) 32rem, 100vw" width="{{ s.width }}" height="{{ s.height }}"
+               alt="{{ game.title }}, {{ ui.screenshot | lower }} {{ loop.index }}" loading="lazy">
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="titulo-creditos">
+    <h2 id="titulo-creditos">{{ ui.feito_por }}</h2>
+    <ul class="creditos">
+      {% for c in game.credits %}
+      <li>
+        {% if c.link %}<a href="{{ c.link }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}
+        <span>{{ t(c.role) }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="titulo-mais">
+    <h2 id="titulo-mais" class="visualmente-oculto">{{ ui.links }}</h2>
+    <ul class="links-inline">
+      {% if game.links.source %}<li><a href="{{ game.links.source }}">{{ ui.codigo_fonte }}</a></li>{% endif %}
+      {% if game.links.donate %}<li><a href="{{ game.links.donate }}">{{ ui.doar }}</a></li>{% endif %}
+      <li><a href="{{ url('/press/') }}#jogo-{{ game.slug }}">{{ ui.press_jogo }}</a></li>
+    </ul>
+  </section>
+</article>
+{% endblock %}

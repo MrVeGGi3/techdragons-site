@@ -1,6 +1,7 @@
 """Gera _site/ a partir de data/, templates/, static/ e assets/.
 
 Cada página existe em PT-BR (raiz) e EN (/en/), com o mesmo caminho depois do prefixo.
+A exceção é /404.html: o GitHub Pages serve um arquivo só, então ele é bilíngue.
 """
 
 from __future__ import annotations
@@ -15,14 +16,15 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from markupsafe import Markup
 
 from .data import SiteData, load
-from .i18n import LANGS, UI, Lang, tr
+from .i18n import LANGS, PLATAFORMAS, PRECOS, PT, UI, Lang, data_lancamento, rotulo, tr
 from .images import ImagePipeline
 from .models import Midia
 from .vcard import vcard
 
 # Extensões que o molde pode servir direto de assets/. Imagens raster passam pelo
-# pipeline de WebP (ainda não implementado): nunca copiar os originais em alta.
+# pipeline de WebP: os originais em alta só saem como download explícito do press kit.
 ASSET_DIRETO = {".svg"}
+DOWNLOAD_PREFIXO = "press/arquivos"
 
 
 def csp(goatcounter: str) -> str:
@@ -51,13 +53,20 @@ def entidades(texto: str) -> Markup:
     return Markup("".join(f"&#{ord(c)};" for c in texto))  # noqa: S704
 
 
+def tamanho(n: int) -> str:
+    return f"{n / 1_000_000:.1f} MB" if n >= 1_000_000 else f"{max(1, round(n / 1000))} KB"
+
+
 @dataclass
 class Page:
-    path: str  # caminho sem prefixo de idioma, sempre terminando em "/" (ex.: "/", "/jogos/")
+    path: str  # caminho sem prefixo de idioma, terminando em "/" (ou "/404.html")
     template: str
     section: str | None = None  # item do menu marcado com aria-current
-    title: dict[str, str] | None = None  # por idioma; None = só o nome do estúdio
-    noindex: bool = False  # /c: a página de busca é a home (docs: SEO)
+    title: str | None = None  # chave em UI, ou título literal (ex.: nome do jogo)
+    title_literal: bool = False
+    description: Any = None  # Text do data/ para o <meta description>; None = do estúdio
+    noindex: bool = False  # /c e 404 (docs: SEO)
+    langs: tuple[Lang, ...] = LANGS
     ctx: dict[str, Any] = field(default_factory=dict)
 
 
@@ -67,6 +76,7 @@ class Builder:
     out: Path
     site: SiteData
     _assets: set[str] = field(default_factory=set)
+    _downloads: set[str] = field(default_factory=set)
 
     def __post_init__(self) -> None:
         self.env = Environment(
@@ -90,11 +100,43 @@ class Builder:
         self._assets.add(rel)
         return "/" + rel
 
+    def download(self, rel: str) -> dict[str, str]:
+        """Original em alta para o press kit: copiado como está, em /press/arquivos/."""
+        p = self.root / rel
+        if not p.is_file():
+            raise FileNotFoundError(rel)
+        self._downloads.add(rel)
+        nome = Path(rel).relative_to("assets") if rel.startswith("assets/") else Path(rel)
+        return {
+            "url": f"/{DOWNLOAD_PREFIXO}/{nome.as_posix()}",
+            "formato": p.suffix.lstrip(".").upper(),
+            "tamanho": tamanho(p.stat().st_size),
+        }
+
     def pages(self) -> list[Page]:
-        return [
+        pages = [
             Page("/", "home.html", section="inicio"),
-            Page("/c/", "c.html", noindex=True),
+            Page("/c/", "c.html", noindex=True, title="c_titulo"),
+            Page("/jogos/", "jogos.html", section="jogos", title="jogos_titulo"),
+            Page("/sobre/", "sobre.html", section="sobre", title="sobre"),
+            Page("/contato/", "contato.html", section="contato", title="contato"),
+            Page("/press/", "press.html", section="press", title="press"),
+            Page("/privacidade/", "privacidade.html", title="privacidade_titulo"),
+            Page("/404.html", "404.html", noindex=True, title="nao_encontrada", langs=(PT,)),
         ]
+        for g in self.site.games:
+            pages.append(
+                Page(
+                    f"/jogos/{g.slug}/",
+                    "jogo.html",
+                    section="jogos",
+                    title=g.title,
+                    title_literal=True,
+                    description=g.tagline,
+                    ctx={"game": g},
+                )
+            )
+        return pages
 
     def render(self, page: Page, lang: Lang) -> str:
         cfg = self.site.creator.site
@@ -103,22 +145,34 @@ class Builder:
         def url(path: str, lg: Lang = lang) -> str:
             return lg.prefix + path
 
+        if page.title is None:
+            page_title = None
+        elif page.title_literal:
+            page_title = page.title
+        else:
+            page_title = UI[lang.code][page.title]
+
         ctx = {
             "lang": lang,
             "ui": UI[lang.code],
             "t": lambda v: tr(v, lang),
             "url": url,
             "asset": self.asset,
+            "download": self.download,
             "picture": self.images.picture,
+            "plataforma": lambda p: rotulo(PLATAFORMAS, p, lang),
+            "preco": lambda p: rotulo(PRECOS, p, lang),
+            "lancamento": lambda g: data_lancamento(g, lang),
             "creator": self.site.creator,
             "studio": self.site.creator.studio,
             "developer": self.site.creator.developer,
             "games": self.site.games,
             "midias": get_args(Midia),
             "page": page,
-            "page_title": (page.title or {}).get(lang.code),
+            "page_title": page_title,
+            "page_description": tr(page.description or self.site.creator.studio.description, lang),
             "canonical": cfg.base_url + url(page.path),
-            "alternates": [(lg.html, cfg.base_url + url(page.path, lg)) for lg in LANGS],
+            "alternates": [(lg.html, cfg.base_url + url(page.path, lg)) for lg in page.langs],
             "outro_idioma": outro,
             "outro_url": url(page.path, outro),
             "csp": csp(cfg.goatcounter),
@@ -128,14 +182,20 @@ class Builder:
         }
         return self.env.get_template(page.template).render(ctx)
 
+    def _destino(self, page: Page, lang: Lang) -> Path:
+        caminho = (lang.prefix + page.path).lstrip("/")
+        if caminho.endswith(".html"):
+            return self.out / caminho
+        return self.out / caminho / "index.html"
+
     def build(self) -> list[Path]:
         if self.out.exists():
             shutil.rmtree(self.out)
         shutil.copytree(self.root / "static", self.out)
         escritos = []
         for page in self.pages():
-            for lang in LANGS:
-                dest = self.out / (lang.prefix + page.path).lstrip("/") / "index.html"
+            for lang in page.langs:
+                dest = self._destino(page, lang)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text(self.render(page, lang), encoding="utf-8")
                 escritos.append(dest)
@@ -145,6 +205,10 @@ class Builder:
             escritos.append(vcf)
         for rel in sorted(self._assets):
             dest = self.out / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(self.root / rel, dest)
+        for rel in sorted(self._downloads):
+            dest = self.out / self.download(rel)["url"].lstrip("/")
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(self.root / rel, dest)
         return escritos

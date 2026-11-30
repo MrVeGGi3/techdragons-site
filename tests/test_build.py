@@ -157,3 +157,89 @@ def test_cli_build(tmp_path: Path, capsys):
     assert main(["--root", str(ROOT), "build", "--out", str(tmp_path / "s")]) == 0
     assert "página(s)" in capsys.readouterr().out
     assert (tmp_path / "s/index.html").is_file()
+
+
+# --- páginas do site -------------------------------------------------------------------
+
+PAGINAS = ["", "jogos/", "jogos/immunition/", "sobre/", "contato/", "press/", "privacidade/", "c/"]
+
+
+def _html(site: Path, rel: str) -> str:
+    return (site / rel).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("pagina", PAGINAS)
+def test_toda_pagina_nos_dois_idiomas(site: Path, pagina: str):
+    assert (site / pagina / "index.html").is_file()
+    assert (site / "en" / pagina / "index.html").is_file()
+
+
+def test_links_internos_sem_404(site: Path):
+    import sys
+
+    sys.path.insert(0, str(ROOT / "tools"))
+    from links_internos import verificar
+
+    assert verificar(site) == []
+
+
+def test_404(site: Path):
+    html = _html(site, "404.html")
+    c = _parse(site / "404.html")
+    assert not c.find("link", rel="canonical"), "404 não tem canonical"
+    assert not [a for a in c.find("a") if a.get("class") == "idioma"]
+    assert '<meta name="robots" content="noindex, follow">' in html
+    assert "This page flew back to the lair." in html
+    for a in c.find("a"):
+        href = a.get("href") or ""
+        assert href.startswith(("/", "#", "https://", "&")) or href.startswith("mailto"), href
+
+
+def test_pagina_do_jogo(site: Path):
+    pt = _html(site, "jogos/immunition/index.html")
+    en = _html(site, "en/jogos/immunition/index.html")
+    assert "<title>Immunition · TechDragons</title>" in pt
+    assert '<meta name="description" content="Aprenda, Preserve, Proteja!">' in pt
+    assert "abril de 2024" in pt and "April 2024" in en
+    assert "3.0 (2026)" in pt
+    assert "PC (Windows/Linux)" in pt and "Navegador" in pt and "Web browser" in en
+    assert "6 anos (autoclassificação)" in pt and "6 years (self-rated)" in en
+    for nome in ["Matheus Veras Soares", "Lucas Camillo dos Reis", "Daniel Marto da Silva",
+                 "Pedro Jorge Veloso Ferreira Achetta"]:  # fmt: skip
+        assert nome in pt, nome
+    assert 'href="https://veggi3.itch.io/immunition-final">Jogar agora' in pt
+    assert "<iframe" not in pt  # sem embed (docs: Pagina de Jogo)
+    c = _parse(site / "jogos/immunition/index.html")
+    assert c.find("a", href="/jogos/", **{"aria-current": "true"})
+
+
+def test_menu_marca_a_pagina_atual(site: Path):
+    c = _parse(site / "sobre/index.html")
+    assert c.find("a", href="/sobre/", **{"aria-current": "page"})
+
+
+def test_sobre(site: Path):
+    html = _html(site, "sobre/index.html")
+    assert "Godot (GDScript)" in html and "Unity (C#)" in html
+    assert "Programação e som" in html  # papel dele no Immunition, tirado dos créditos
+    assert 'href="/contato.vcf"' in html
+
+
+def test_privacidade_cita_os_servicos(site: Path):
+    for rel in ("privacidade/index.html", "en/privacidade/index.html"):
+        html = _html(site, rel)
+        for servico in ("GoatCounter", "GitHub Pages", "ImprovMX"):
+            assert servico in html, (rel, servico)
+
+
+def test_press_kit_downloads(site: Path):
+    html = _html(site, "press/index.html")
+    c = _parse(site / "press/index.html")
+    baixaveis = [a["href"] for a in c.find("a") if "download" in a]
+    assert any(h.endswith("techdragons-logo.svg") for h in baixaveis)
+    assert any(h.endswith("immunition/cover.png") for h in baixaveis)
+    assert sum("screenshots/" in h for h in baixaveis) == 5
+    for h in baixaveis:
+        assert (site / h.lstrip("/")).is_file(), h
+    assert "Logo por Daniel Marto da Silva" in html
+    assert 'id="jogo-immunition"' in html  # âncora usada pela página do jogo

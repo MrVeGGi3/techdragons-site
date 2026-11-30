@@ -125,6 +125,7 @@ class Developer(Model):
     bio: Text
     bio_third_person: Text
     avatar: AssetPath
+    skills: list[str] = []  # tecnologias em destaque (/sobre/)
     links: DeveloperLinks
 
 

@@ -131,6 +131,72 @@ a:hover { text-decoration-thickness: 2px; }
 .botao-secundario { background: transparent; color: var(--text); border: 2px solid var(--border); }
 
 .botoes { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; }
+.botoes.centro { justify-content: center; }
+
+/* Texto */
+.texto, .lead-esq { max-width: 42rem; }
+.lead-esq { font-size: 1.125rem; color: var(--muted); }
+.nota { color: var(--muted); font-size: .9rem; }
+.lista { padding-left: 1.25rem; }
+.lista li { margin-bottom: .35rem; }
+.texto-longo { max-width: 42rem; }
+.texto-longo h2 { font-size: 1.35rem; margin-top: 2rem; }
+.email-grande { font-size: 1.25rem; overflow-wrap: anywhere; margin-bottom: 0; }
+.visualmente-oculto {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+main > section, article > section { margin-top: 2.5rem; }
+
+/* Cartões de jogo */
+.cartao-jogo { padding: 0; overflow: hidden; }
+.capa { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--border); }
+.cartao-texto { padding: 1rem 1.25rem 1.25rem; }
+.cartao-texto h3 a { color: var(--text); text-decoration: none; }
+.cartao-texto h3 a:hover { color: var(--accent); }
+.cartao-texto h3 a::after { content: ""; position: absolute; inset: 0; } /* cartão inteiro clicável */
+.cartao-jogo { position: relative; }
+.selo-status { display: inline-block; margin-top: .5rem !important; padding: .1rem .6rem; border: 1px solid var(--border); border-radius: 999px; font-size: .85rem; }
+
+/* Página do jogo */
+.jogo-topo .capa { border-radius: var(--radius); margin-bottom: 1.5rem; }
+.jogo-tagline { color: var(--accent); font-weight: 700; font-size: 1.125rem; }
+.jogo-colunas { display: grid; gap: 0 2.5rem; margin-top: 2.5rem; }
+.jogo-colunas > section { margin-top: 0; }
+h3 { margin-top: 1.75rem; }
+.cartao h3, .c-jogo-texto h3, .c-dev-cartao h3 { margin-top: 0; }
+.cartoes + p { margin-top: 1rem; }
+@media (min-width: 48rem) { .jogo-colunas { grid-template-columns: 1fr 1fr; } }
+.fatos { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; margin: 0; }
+.fatos dt { color: var(--muted); }
+.fatos dd { margin: 0; }
+.controles { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.controles li { padding: .3rem .7rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-size: .95rem; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.galeria img { display: block; width: 100%; border-radius: 6px; }
+.creditos { margin: 0; padding: 0; list-style: none; }
+.creditos li { padding: .5rem 0; border-bottom: 1px solid var(--border); }
+.creditos span { display: block; color: var(--muted); font-size: .95rem; }
+
+/* Sobre */
+.sobre-topo { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; margin-bottom: 1.5rem; }
+.avatar { width: 160px; height: 160px; border-radius: 50%; }
+.sobre-topo h1 { margin-bottom: .25rem; }
+.sobre-cargo { color: var(--muted); margin-bottom: .25rem; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.etiquetas li { padding: .3rem .8rem; border: 1px solid var(--border); border-radius: 999px; }
+.projetos { padding-left: 1.25rem; }
+.projetos span { color: var(--muted); }
+
+/* Press kit */
+.downloads { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.download { display: flex; flex-direction: column; gap: .25rem; }
+.download a { display: inline-flex; align-items: center; min-height: 44px; }
+.download-previa { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; border: 1px solid var(--border); object-fit: cover; padding: 0; }
+div.download-previa { padding: .75rem; }
+div.download-previa img { max-height: 100%; width: auto; }
+.fundo-claro { background: #FFFFFF; }
+.fundo-escuro { background: #1A1A1A; }
 .links-inline { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; }
 .links-inline a { display: inline-flex; align-items: center; min-height: 44px; }
 

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block main %}
+<h1>{{ ui.jogos_titulo }}</h1>
+<ul class="cartoes">
+  {% for game in games %}
+  {{ m.cartao_jogo(game, lazy=loop.index > 2) }}
+  {% endfor %}
+</ul>
+{% endblock %}

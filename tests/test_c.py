@@ -83,10 +83,11 @@ def test_imagens_webp_existem_e_nao_vaza_original(site: Path):
     for url in urls:
         assert url.endswith(".webp"), url
         assert (site / url.lstrip("/")).is_file(), url
-    assert not list(site.rglob("*.png*")) or all(
-        p.name in {"apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"}
-        for p in site.rglob("*.png")
-    ), "PNG original foi parar no site"
+    icones = {"apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"}
+    for png in site.rglob("*.png"):
+        rel = png.relative_to(site).as_posix()
+        # originais em alta só como download explícito do press kit
+        assert png.name in icones or rel.startswith("press/arquivos/"), rel
 
 
 def test_peso_da_c(site: Path):

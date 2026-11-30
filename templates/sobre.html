@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{# docs: Sobre o Desenvolvedor. Nunca telefone, endereço ou e-mail pessoal. #}
+{% block main %}
+<article class="sobre">
+  <header class="sobre-topo">
+    {% set avatar = picture(developer.avatar, [160, 320]) %}
+    <img class="avatar" src="{{ avatar.src }}" srcset="{{ avatar.srcset }}" sizes="160px"
+         width="160" height="160" alt="{{ developer.name }}">
+    <div>
+      <h1>{{ developer.name }} <span class="handle">({{ developer.handle }})</span></h1>
+      <p class="sobre-cargo">{{ t(developer.role) }}</p>
+      {{ m.links_dev() }}
+    </div>
+  </header>
+
+  <p class="texto">{{ t(developer.bio) }}</p>
+
+  {% if developer.skills %}
+  <section aria-labelledby="titulo-tec">
+    <h2 id="titulo-tec">{{ ui.tecnologias }}</h2>
+    <ul class="etiquetas">
+      {% for s in developer.skills %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="titulo-projetos">
+    <h2 id="titulo-projetos">{{ ui.projetos }}</h2>
+    <ul class="projetos">
+      {% for game in games %}
+      <li>
+        <a href="{{ url('/jogos/' ~ game.slug ~ '/') }}">{{ game.title }}</a>
+        {% if game.year %}<span>({{ game.year }})</span>{% endif %}
+        {% for c in game.credits if c.name.startswith(developer.name) %} · {{ t(c.role) }}{% endfor %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="titulo-contato">
+    <h2 id="titulo-contato">{{ ui.contato }}</h2>
+    {{ m.contato_botoes() }}
+  </section>
+</article>
+{% endblock %}

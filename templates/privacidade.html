@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{# docs: Privacidade e LGPD. Atualizar a data e o texto sempre que um serviço entrar ou sair. #}
+{% block main %}
+<article class="texto-longo">
+<h1>{{ ui.privacidade_titulo }}</h1>
+{% if lang.code == "pt" %}
+<p class="nota">{{ ui.atualizado_em }} 30/11/2026.</p>
+
+<h2>Resumo</h2>
+<p>Este site não usa cookies, não tem formulários nem login e não pede nenhum dado seu.</p>
+
+<h2>Quem é o responsável</h2>
+<p>Matheus Veras, pelo estúdio TechDragons. Contato: <a href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ studio.email | entidades }}</a>.</p>
+
+<h2>O que é medido</h2>
+<p>Usamos o <a href="https://www.goatcounter.com">GoatCounter</a> para contar visitas, sem cookies e sem identificar ninguém. Ele registra a página visitada, o site de onde você veio, o navegador e o sistema, o tamanho da tela e o país aproximado. O endereço IP não é guardado. Na página dos QR codes das mídias físicas, também registramos qual jogo e qual mídia foram escaneados.</p>
+<p>Bloqueadores de anúncios e de rastreamento costumam impedir essa contagem, e o site funciona normalmente sem ela.</p>
+
+<h2>Serviços de terceiros</h2>
+<ul class="lista">
+  <li><strong>GitHub Pages</strong> hospeda o site. Como todo servidor, o GitHub recebe seu endereço IP para entregar as páginas e pode manter registros de acesso (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">política do GitHub</a>).</li>
+  <li><strong>itch.io, Ko-fi, YouTube, GitHub e LinkedIn</strong> só recebem algum dado se você clicar num link para eles. Nada desses serviços é carregado nas nossas páginas.</li>
+</ul>
+
+<h2>E-mail</h2>
+<p>Se você escrever para {{ studio.email | entidades }}, a mensagem passa pelo <a href="https://improvmx.com">ImprovMX</a>, que a encaminha para a caixa de e-mail do responsável, e é usada só para responder. Não vendemos nem compartilhamos endereços.</p>
+
+<h2>Seus direitos</h2>
+<p>Pela LGPD, você pode pedir informações sobre seus dados ou a exclusão deles pelo e-mail acima.</p>
+{% else %}
+<p class="nota">{{ ui.atualizado_em }} November 30, 2026.</p>
+
+<h2>Summary</h2>
+<p>This site uses no cookies, has no forms or logins and does not ask for any of your data.</p>
+
+<h2>Who is responsible</h2>
+<p>Matheus Veras, on behalf of the TechDragons studio. Contact: <a href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ studio.email | entidades }}</a>.</p>
+
+<h2>What is measured</h2>
+<p>We use <a href="https://www.goatcounter.com">GoatCounter</a> to count visits, without cookies and without identifying anyone. It records the page visited, the site you came from, the browser and operating system, the screen size and the approximate country. Your IP address is not stored. On the page for the QR codes on our physical media, we also record which game and which media were scanned.</p>
+<p>Ad and tracker blockers usually prevent this count, and the site works normally without it.</p>
+
+<h2>Third-party services</h2>
+<ul class="lista">
+  <li><strong>GitHub Pages</strong> hosts the site. Like any server, GitHub receives your IP address to deliver the pages and may keep access logs (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's policy</a>).</li>
+  <li><strong>itch.io, Ko-fi, YouTube, GitHub and LinkedIn</strong> only receive any data if you click a link to them. Nothing from these services is loaded on our pages.</li>
+</ul>
+
+<h2>Email</h2>
+<p>If you write to {{ studio.email | entidades }}, your message goes through <a href="https://improvmx.com">ImprovMX</a>, which forwards it to the owner's inbox, and is only used to reply. We never sell or share addresses.</p>
+
+<h2>Your rights</h2>
+<p>Under Brazil's LGPD, you can ask about your data or request its deletion at the email above.</p>
+{% endif %}
+</article>
+{% endblock %}

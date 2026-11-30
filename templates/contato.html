@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{# docs: Contato. Só mailto + vCard, sem formulário. #}
+{% block main %}
+<h1>{{ ui.contato }}</h1>
+<p class="texto">{{ ui.contato_texto }}</p>
+{{ m.contato_botoes() }}
+<p class="nota">{{ ui.salvar_contato_texto }}</p>
+
+<section aria-labelledby="titulo-links">
+  <h2 id="titulo-links">{{ ui.links }}</h2>
+  <ul class="links-inline">
+    {% if studio.links.itch %}<li><a href="{{ studio.links.itch }}">itch.io</a></li>{% endif %}
+    {% if developer.links.github %}<li><a href="{{ developer.links.github }}">GitHub</a></li>{% endif %}
+    {% if developer.links.linkedin %}<li><a href="{{ developer.links.linkedin }}">LinkedIn</a></li>{% endif %}
+    <li><a href="{{ url('/press/') }}">{{ ui.press }}</a></li>
+  </ul>
+</section>
+
+{{ m.apoie() }}
+{% endblock %}

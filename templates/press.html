@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{# docs: Press Kit. MVP: estúdio + jogos numa página só; zip e /press/<slug>/ ficam para depois. #}
+{% block main %}
+<article class="press">
+<h1>{{ ui.press }}</h1>
+<p class="lead-esq">{{ ui.press_intro }}</p>
+
+<section aria-labelledby="titulo-estudio">
+  <h2 id="titulo-estudio">{{ ui.press_estudio }}</h2>
+  <dl class="fatos">
+    <dt>{{ ui.nome }}</dt><dd>{{ studio.name }}</dd>
+    <dt>{{ ui.fundacao }}</dt><dd>{{ studio.founded }}</dd>
+    <dt>{{ ui.fundadores }}</dt>
+    <dd>{% for f in studio.founders %}{{ f.name }}{% if f.handle %} ({{ f.handle }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+    <dt>{{ ui.local }}</dt><dd>{{ t(studio.location) }}</dd>
+    <dt>{{ ui.site }}</dt><dd><a href="{{ creator.site.base_url }}">{{ creator.site.domain }}</a></dd>
+    <dt>{{ ui.contato_imprensa }}</dt><dd><a href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ studio.email | entidades }}</a></dd>
+  </dl>
+  <h3>{{ ui.descricao }}</h3>
+  <p class="texto">{{ t(studio.description) }}</p>
+  <p class="texto">{{ t(studio.description_long) }}</p>
+</section>
+
+<section aria-labelledby="titulo-logos">
+  <h2 id="titulo-logos">{{ ui.logos }}</h2>
+  <p class="nota">{{ ui.logo_por }} {{ studio.logo_credit }}.</p>
+  <ul class="downloads">
+    {% for rel, rotulo, fundo in [
+      (studio.logo, ui.logo_principal, "claro"),
+      (studio.logo_dark, ui.logo_escuro, "escuro"),
+      ("assets/brand/techdragons-logo-mono.svg", ui.logo_mono, "claro"),
+      (studio.icon, ui.icone, "claro"),
+      (studio.icon_dark, ui.icone_escuro, "escuro"),
+    ] %}
+    {% set d = download(rel) %}
+    <li class="download">
+      <div class="download-previa fundo-{{ fundo }}"><img src="{{ asset(rel) }}" alt="" width="120" height="120" loading="lazy"></div>
+      <a href="{{ d.url }}" download>{{ rotulo }}</a> <span class="nota">{{ d.formato }}, {{ d.tamanho }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section aria-labelledby="titulo-dev">
+  <h2 id="titulo-dev">{{ developer.name }} ({{ developer.handle }})</h2>
+  <p class="texto">{{ t(developer.bio_third_person) }}</p>
+  {% set foto = download(developer.avatar) %}
+  <p><a href="{{ foto.url }}" download>{{ ui.baixar }}: {{ ui.foto_dev }}</a> <span class="nota">{{ foto.formato }}, {{ foto.tamanho }}</span></p>
+</section>
+
+{% for game in games %}
+<section id="jogo-{{ game.slug }}" aria-labelledby="titulo-press-{{ game.slug }}">
+  <h2 id="titulo-press-{{ game.slug }}">{{ game.title }}</h2>
+  <dl class="fatos">
+    <dt>{{ ui.plataformas }}</dt>
+    <dd>{% for p in game.platforms %}{{ plataforma(p) }}{% if not loop.last %} · {% endif %}{% endfor %}</dd>
+    {% if game.status == "lancado" %}<dt>{{ ui.lancamento }}</dt><dd>{{ lancamento(game) }}</dd>{% endif %}
+    {% if game.version %}<dt>{{ ui.versao }}</dt><dd>{{ game.version.number }} ({{ game.version.year }})</dd>{% endif %}
+    <dt>{{ ui.preco }}</dt><dd>{{ preco(game.price) }}</dd>
+    <dt>{{ ui.engine }}</dt><dd>{{ game.engine }}</dd>
+    {% if game.links.itch %}<dt>itch.io</dt><dd><a href="{{ game.links.itch }}">{{ game.links.itch.removeprefix("https://") }}</a></dd>{% endif %}
+  </dl>
+  <p class="texto">{{ t(game.description) }}</p>
+  {% if game.features %}
+  <ul class="lista">{% for f in t(game.features) %}<li>{{ f }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <h3>{{ ui.baixar }}</h3>
+  <ul class="downloads">
+    {% set k = download(game.cover) %}
+    {% set kp = picture(game.cover, [400], aspect=(16, 9)) %}
+    <li class="download">
+      <img class="download-previa" src="{{ kp.src }}" alt="" width="{{ kp.width }}" height="{{ kp.height }}" loading="lazy">
+      <a href="{{ k.url }}" download>{{ ui.key_art }}</a> <span class="nota">{{ k.formato }}, {{ k.tamanho }}</span>
+    </li>
+    {% if game.logo %}
+    {% set l = download(game.logo) %}
+    <li class="download">
+      <div class="download-previa fundo-escuro"><img src="{{ asset(game.logo) }}" alt="" width="240" height="40" loading="lazy"></div>
+      <a href="{{ l.url }}" download>{{ ui.logo_jogo }}</a> <span class="nota">{{ l.formato }}, {{ l.tamanho }}</span>
+    </li>
+    {% endif %}
+    {% for shot in game.screenshots %}
+    {% set s = download(shot) %}
+    {% set sp = picture(shot, [400]) %}
+    <li class="download">
+      <img class="download-previa" src="{{ sp.src }}" alt="" width="{{ sp.width }}" height="{{ sp.height }}" loading="lazy">
+      <a href="{{ s.url }}" download>{{ ui.screenshot }} {{ loop.index }}</a> <span class="nota">{{ s.formato }}, {{ s.tamanho }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <h3>{{ ui.creditos }}</h3>
+  <ul class="creditos">
+    {% for c in game.credits %}
+    <li>{{ c.name }} <span>{{ t(c.role) }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+</article>
+{% endblock %}

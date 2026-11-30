@@ -1,0 +1,59 @@
+{# Peças reutilizadas entre home, /jogos/, /c e página do jogo. Importar com `with context`. #}
+
+{% macro capa(game, lazy=true, sizes="(min-width: 44rem) 22rem, 100vw") %}
+{% set c = picture(game.cover, [400, 800], aspect=(16, 9)) %}
+<img class="capa" src="{{ c.src }}" srcset="{{ c.srcset }}" sizes="{{ sizes }}"
+     width="{{ c.width }}" height="{{ c.height }}" alt="{{ game.title }}"{% if lazy %} loading="lazy"{% endif %}>
+{% endmacro %}
+
+{% macro cartao_jogo(game, lazy=true) %}
+<li class="cartao cartao-jogo">
+  {{ capa(game, lazy) }}
+  <div class="cartao-texto">
+    <h3><a href="{{ url('/jogos/' ~ game.slug ~ '/') }}">{{ game.title }}</a></h3>
+    <p>{{ t(game.tagline) }}</p>
+    {% if game.status == "em-desenvolvimento" %}<p class="selo-status">{{ ui.em_desenvolvimento }}</p>{% endif %}
+  </div>
+</li>
+{% endmacro %}
+
+{% macro botoes_jogo(game) %}
+<div class="botoes">
+  {% if game.links.play_web %}
+  <a class="botao" href="{{ game.links.play_web }}">{{ ui.jogar }}</a>
+  {% endif %}
+  {% if game.links.itch and game.links.itch != game.links.play_web %}
+  <a class="botao{% if game.links.play_web %} botao-secundario{% endif %}" href="{{ game.links.itch }}">{{ ui.ver_itch }}</a>
+  {% endif %}
+  {% if game.links.steam %}
+  <a class="botao botao-secundario" href="{{ game.links.steam }}">Steam</a>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro apoie() %}
+{% if studio.links.support and studio.links.support.kofi %}
+<section class="apoie" aria-labelledby="titulo-apoie">
+  <h2 id="titulo-apoie">{{ ui.apoie }}</h2>
+  <p><a class="botao" href="{{ studio.links.support.kofi }}">{{ ui.c_apoiar_kofi }}</a></p>
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro contato_botoes() %}
+<p class="email-grande"><a href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ studio.email | entidades }}</a></p>
+<div class="botoes">
+  <a class="botao" href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ ui.mandar_email }}</a>
+  {% if creator.site.vcard %}
+  <a class="botao botao-secundario" href="/contato.vcf" download="techdragons.vcf">{{ ui.salvar_contato }}</a>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro links_dev() %}
+<ul class="links-inline">
+  {% if developer.links.github %}<li><a href="{{ developer.links.github }}">GitHub</a></li>{% endif %}
+  {% if developer.links.linkedin %}<li><a href="{{ developer.links.linkedin }}">LinkedIn</a></li>{% endif %}
+  {% if developer.links.itch %}<li><a href="{{ developer.links.itch }}">itch.io</a></li>{% endif %}
+</ul>
+{% endmacro %}

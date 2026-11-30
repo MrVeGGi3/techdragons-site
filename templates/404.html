@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{# /404.html: o GitHub Pages serve este arquivo para qualquer caminho inexistente, então
+   todos os links são absolutos e a página é bilíngue (PT + EN). #}
+{% block main %}
+<section class="hero">
+  <h1>{{ ui.nao_encontrada }}</h1>
+  <p class="lead" lang="en">This page flew back to the lair.</p>
+  <div class="botoes centro">
+    <a class="botao" href="/">{{ ui.voltar_inicio }}</a>
+    <a class="botao botao-secundario" href="/en/" lang="en">Back to home</a>
+    <a class="botao botao-secundario" href="/c/">{{ ui.jogos }}</a>
+  </div>
+</section>
+{% endblock %}

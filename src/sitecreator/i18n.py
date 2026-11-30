@@ -85,8 +85,114 @@ UI: dict[str, dict[str, str]] = {
     },
 }
 
+# Páginas (jogo, sobre, contato, press, privacidade, 404)
+_PAGINAS: dict[str, tuple[str, str]] = {
+    "jogos_titulo": ("Nossos jogos", "Our games"),
+    "sobre_estudio": ("Sobre o estúdio", "About the studio"),
+    "conheca_dev": ("Conheça o desenvolvedor", "Meet the developer"),
+    "ver_todos_jogos": ("Ver todos os jogos", "See all games"),
+    "fatos": ("Ficha", "Fact sheet"),
+    "plataformas": ("Plataformas", "Platforms"),
+    "engine": ("Engine", "Engine"),
+    "lancamento": ("Lançamento", "Release"),
+    "versao": ("Versão atual", "Current version"),
+    "preco": ("Preço", "Price"),
+    "generos": ("Gêneros", "Genres"),
+    "classificacao": ("Classificação", "Age rating"),
+    "anos": ("anos", "years"),
+    "autoclassificacao": ("autoclassificação", "self-rated"),
+    "destaques": ("Destaques", "Features"),
+    "controles": ("Controles", "Controls"),
+    "screenshots": ("Imagens", "Screenshots"),
+    "screenshot": ("Imagem", "Screenshot"),
+    "trailer": ("Ver o trailer no YouTube", "Watch the trailer on YouTube"),
+    "codigo_fonte": ("Código-fonte", "Source code"),
+    "doar": ("Doar pelo itch.io", "Donate on itch.io"),
+    "press_jogo": ("Press kit do jogo", "Game press kit"),
+    "em_desenvolvimento": ("Em desenvolvimento", "In development"),
+    "tecnologias": ("Tecnologias", "Technologies"),
+    "projetos": ("Projetos", "Projects"),
+    "links": ("Links", "Links"),
+    "contato_texto": (
+        "Vagas, freelas, colaborações, imprensa ou só um oi: escreva para o e-mail abaixo.",
+        "Jobs, freelance work, collaborations, press or just saying hi: write to the email below.",
+    ),
+    "salvar_contato_texto": (
+        "Ou salve o contato direto no celular.",
+        "Or save the contact straight to your phone.",
+    ),
+    "press_intro": (
+        "Tudo para matérias, vídeos e streams sobre o TechDragons e seus jogos.",
+        "Everything for articles, videos and streams about TechDragons and its games.",
+    ),
+    "press_estudio": ("Estúdio", "Studio"),
+    "nome": ("Nome", "Name"),
+    "fundacao": ("Fundação", "Founded"),
+    "fundadores": ("Fundadores", "Founders"),
+    "local": ("Local", "Based in"),
+    "site": ("Site", "Website"),
+    "contato_imprensa": ("Contato de imprensa", "Press contact"),
+    "descricao": ("Descrição", "Description"),
+    "logos": ("Logos", "Logos"),
+    "logo_principal": ("Logo (fundo claro)", "Logo (light background)"),
+    "logo_escuro": ("Logo (fundo escuro)", "Logo (dark background)"),
+    "logo_mono": ("Logo de uma cor", "One-color logo"),
+    "icone": ("Ícone (fundo claro)", "Icon (light background)"),
+    "icone_escuro": ("Ícone (fundo escuro)", "Icon (dark background)"),
+    "foto_dev": ("Foto", "Photo"),
+    "key_art": ("Key art", "Key art"),
+    "logo_jogo": ("Logo do jogo", "Game logo"),
+    "baixar": ("Baixar", "Download"),
+    "creditos": ("Créditos", "Credits"),
+    "privacidade_titulo": ("Aviso de privacidade", "Privacy notice"),
+    "atualizado_em": ("Atualizado em", "Updated on"),
+}
+for _k, (_pt, _en) in _PAGINAS.items():
+    UI["pt"][_k], UI["en"][_k] = _pt, _en
+
+PLATAFORMAS = {
+    "pc": ("PC (Windows/Linux)", "PC (Windows/Linux)"),
+    "portatil": ("Portátil (Steam Deck/Android)", "Handheld (Steam Deck/Android)"),
+    "switch": ("Nintendo Switch", "Nintendo Switch"),
+    "console": ("Console", "Console"),
+    "retro-cartucho": ("Retrô (cartucho)", "Retro (cartridge)"),
+    "retro-disco": ("Retrô (disco)", "Retro (disc)"),
+    "web": ("Navegador", "Web browser"),
+}
+PRECOS = {
+    "free": ("Gratuito", "Free"),
+    "paid": ("Pago", "Paid"),
+    "pwyw": ("Pague quanto quiser", "Pay what you want"),
+}
+MESES = {
+    "pt": (
+        "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro"
+    ),
+    "en": "January February March April May June July August September October November December",
+}
+
 if UI["pt"].keys() != UI["en"].keys():
     raise RuntimeError("textos de interface pt/en desalinhados")
+
+
+def rotulo(tabela: dict[str, tuple[str, str]], chave: str, lang: Lang) -> str:
+    pt, en = tabela[chave]
+    return en if lang.code == "en" else pt
+
+
+def data_lancamento(game, lang: Lang) -> str:
+    """'abril de 2024' / 'April 2024' / '15 de abril de 2024' / 'April 15, 2024'."""
+    meses = MESES[lang.code].split()
+    if game.release_date:
+        d = game.release_date
+        mes = meses[d.month - 1]
+        return f"{mes} {d.day}, {d.year}" if lang.code == "en" else f"{d.day} de {mes} de {d.year}"
+    if game.release_year and game.release_month:
+        mes = meses[game.release_month - 1]
+        return (
+            f"{mes} {game.release_year}" if lang.code == "en" else f"{mes} de {game.release_year}"
+        )
+    return str(game.release_year or "")
 
 
 def tr(value: Text | TextList | None, lang: Lang) -> str | list[str]:

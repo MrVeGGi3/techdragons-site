@@ -6,14 +6,16 @@
 <meta http-equiv="Content-Security-Policy" content="{{ csp }}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{% if page_title %}{{ page_title }} · {% endif %}{{ studio.name }}</title>
-<meta name="description" content="{% block description %}{{ t(studio.description) }}{% endblock %}">
+<meta name="description" content="{% block description %}{{ page_description }}{% endblock %}">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#1A1A1A">
+{% if page.langs | length > 1 %}
 <link rel="canonical" href="{{ canonical }}">
 {% for hreflang, href in alternates %}
 <link rel="alternate" hreflang="{{ hreflang }}" href="{{ href }}">
 {% endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ alternates[0][1] }}">
+{% endif %}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -40,9 +42,11 @@
   <nav aria-label="{{ ui.menu }}">
     <ul>
       {% for chave, caminho in [('jogos', '/jogos/'), ('sobre', '/sobre/'), ('press', '/press/'), ('contato', '/contato/')] %}
-      <li><a href="{{ url(caminho) }}"{% if page.section == chave %} aria-current="page"{% endif %}>{{ ui[chave] }}</a></li>
+      <li><a href="{{ url(caminho) }}"{% if page.section == chave %} aria-current="{{ 'page' if page.path == caminho else 'true' }}"{% endif %}>{{ ui[chave] }}</a></li>
       {% endfor %}
+      {% if page.langs | length > 1 %}
       <li><a class="idioma" href="{{ outro_url }}" hreflang="{{ outro_idioma.html }}" lang="{{ outro_idioma.html }}" aria-label="{{ ui.trocar_idioma_aria }}">{{ ui.trocar_idioma }}</a></li>
+      {% endif %}
     </ul>
   </nav>
 </header>
@@ -50,8 +54,14 @@
 {% block main %}{% endblock %}
 </main>
 <footer class="rodape">
-  <p>© {{ studio.founded }}–{{ ano }} {{ studio.name }} · {{ ui.rodape_feito }}</p>
-  <p>{{ ui.logo_por }} {{ studio.logo_credit }} · <a href="{{ url('/privacidade/') }}">{{ ui.privacidade }}</a></p>
+  <ul class="links-inline">
+    <li><a href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ studio.email | entidades }}</a></li>
+    {% if studio.links.itch %}<li><a href="{{ studio.links.itch }}">itch.io</a></li>{% endif %}
+    {% if studio.links.support and studio.links.support.kofi %}<li><a href="{{ studio.links.support.kofi }}">Ko-fi</a></li>{% endif %}
+    <li><a href="{{ url('/press/') }}">{{ ui.press }}</a></li>
+    <li><a href="{{ url('/privacidade/') }}">{{ ui.privacidade }}</a></li>
+  </ul>
+  <p>© {{ studio.founded }}–{{ ano }} {{ studio.name }} · {{ ui.rodape_feito }} · {{ ui.logo_por }} {{ studio.logo_credit }}</p>
 </footer>
 </body>
 </html>
