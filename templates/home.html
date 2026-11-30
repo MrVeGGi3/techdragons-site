@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{# Esboço da home só para exercitar o molde; o conteúdo final segue docs/02-Conteudo/Pagina Home.md #}
+{% block main %}
+<section class="hero">
+  <picture>
+    <source srcset="{{ asset(studio.logo) }}" media="(prefers-color-scheme: light)">
+    <img class="hero-logo" src="{{ asset(studio.logo_dark) }}" alt="{{ studio.name }}" width="341" height="376">
+  </picture>
+  <h1>{{ t(studio.tagline) }}</h1>
+  <p class="lead">{{ t(studio.description) }}</p>
+</section>
+<section aria-labelledby="titulo-jogos">
+  <h2 id="titulo-jogos">{{ ui.jogos }}</h2>
+  <ul class="cartoes">
+    {% for game in games %}
+    <li class="cartao">
+      <h3><a href="{{ url('/jogos/' ~ game.slug ~ '/') }}">{{ game.title }}</a></h3>
+      <p>{{ t(game.tagline) }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

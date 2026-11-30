@@ -49,13 +49,13 @@ def test_dados_reais_validos():
 
 
 def test_cli_check(capsys):
-    assert main(["check", "--root", str(ROOT)]) == 0
+    assert main(["--root", str(ROOT), "check"]) == 0
     assert "data/ ok" in capsys.readouterr().out
 
 
 def test_cli_check_com_erro(repo: Path, capsys):
     _edit(_game(repo), lambda g: g.update(slug="Immunition"))
-    assert main(["check", "--root", str(repo)]) == 1
+    assert main(["--root", str(repo), "check"]) == 1
     assert "slug inválido" in capsys.readouterr().err
 
 

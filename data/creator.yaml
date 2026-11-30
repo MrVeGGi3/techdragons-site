@@ -15,6 +15,8 @@ studio:
     en: "TechDragons is an independent Brazilian studio founded in 2024 by Matheus Veras (veggi3), Lucas Camillo dos Reis and Daniel Marto da Silva. We make games that blend fun and learning, like Immunition, an educational FPS about the immune system. Some projects are team efforts and some are solo, and every game credits the people who made it."
   logo: "assets/brand/techdragons-logo.svg"
   logo_dark: "assets/brand/techdragons-logo-escuro.svg"
+  icon: "assets/brand/techdragons-icone.svg"
+  icon_dark: "assets/brand/techdragons-icone-escuro.svg"
   founded: 2024
   founders:
     - { name: "Matheus Veras", handle: "veggi3" }

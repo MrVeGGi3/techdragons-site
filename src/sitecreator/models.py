@@ -94,6 +94,8 @@ class Studio(Model):
     description_long: Text
     logo: AssetPath
     logo_dark: AssetPath
+    icon: AssetPath  # só o dragão (cabeçalho), fundo claro
+    icon_dark: AssetPath
     founded: int = Field(ge=2000, le=2100)
     founders: list[Founder] = Field(min_length=1)
     logo_credit: str

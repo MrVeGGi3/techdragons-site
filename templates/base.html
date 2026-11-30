@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ lang.html }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{% if page_title %}{{ page_title }} · {% endif %}{{ studio.name }}</title>
+<meta name="description" content="{% block description %}{{ t(studio.description) }}{% endblock %}">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#1A1A1A">
+<link rel="canonical" href="{{ canonical }}">
+{% for hreflang, href in alternates %}
+<link rel="alternate" hreflang="{{ hreflang }}" href="{{ href }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ alternates[0][1] }}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/rubik-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script data-goatcounter="{{ goatcounter }}" async src="/js/count.js"></script>
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="pular" href="#conteudo">{{ ui.pular }}</a>
+<header class="topo">
+  <a class="marca" href="{{ url('/') }}">
+    <picture>
+      <source srcset="{{ asset(studio.icon) }}" media="(prefers-color-scheme: light)">
+      <img src="{{ asset(studio.icon_dark) }}" alt="" width="32" height="32">
+    </picture>
+    <span>{{ studio.name }}</span>
+  </a>
+  <nav aria-label="{{ ui.menu }}">
+    <ul>
+      {% for chave, caminho in [('jogos', '/jogos/'), ('sobre', '/sobre/'), ('press', '/press/'), ('contato', '/contato/')] %}
+      <li><a href="{{ url(caminho) }}"{% if page.section == chave %} aria-current="page"{% endif %}>{{ ui[chave] }}</a></li>
+      {% endfor %}
+      <li><a class="idioma" href="{{ outro_url }}" hreflang="{{ outro_idioma.html }}" lang="{{ outro_idioma.html }}" aria-label="{{ ui.trocar_idioma_aria }}">{{ ui.trocar_idioma }}</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="conteudo">
+{% block main %}{% endblock %}
+</main>
+<footer class="rodape">
+  <p>© {{ studio.founded }}–{{ ano }} {{ studio.name }} · {{ ui.rodape_feito }}</p>
+  <p>{{ ui.logo_por }} {{ studio.logo_credit }} · <a href="{{ url('/privacidade/') }}">{{ ui.privacidade }}</a></p>
+</footer>
+</body>
+</html>
