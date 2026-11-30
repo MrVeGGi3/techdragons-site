@@ -1,0 +1,61 @@
+# Fonte: material de marketing da versão 3.0 · docs/02-Conteudo/Jogo - Immunition.md
+# O slug é o ?jogo= do QR impresso pelo SEB: NUNCA renomear (ADR-0005).
+slug: "immunition"
+title: "Immunition"
+featured: true
+order: 1
+status: lancado
+release_year: 2024
+release_month: 4  # abril de 2024
+platforms: [pc, web]
+engine: "Godot"
+price: free
+genres: { pt: ["FPS", "Educativo"], en: ["FPS", "Educational"] }
+tagline:
+  pt: "Aprenda, Preserve, Proteja!"
+  en: "Learn, Preserve, Protect!"
+description:
+  pt: "Immunition é um FPS educativo em que você é um glóbulo branco defendendo o corpo humano. Enfrente patógenos e o vírus Influenza, proteja as células saudáveis e aprenda, jogando, como o sistema imunológico se defende."
+  en: "Immunition is an educational FPS where you play as a white blood cell defending the human body. Fight pathogens and the Flu virus, protect healthy cells, and learn how the immune system works while you play."
+controls:
+  pt: "WASD andar · Mouse mirar · Clique atirar · Espaço pular · Shift correr · 1/2/3 armas · Q roda de armas · E memória · F interagir · R reiniciar · Esc pausa"
+  en: "WASD move · Mouse aim · Click shoot · Space jump · Shift sprint · 1/2/3 weapons · Q weapon wheel · E memory · F interact · R restart · Esc pause"
+cover: "assets/games/immunition/cover.png"
+logo: "assets/games/immunition/logo.svg"
+screenshots:
+  - "assets/games/immunition/screenshots/01_menu.png"
+  - "assets/games/immunition/screenshots/02_tutorial.png"
+  - "assets/games/immunition/screenshots/03_level1.png"
+  - "assets/games/immunition/screenshots/04_level2.png"
+  - "assets/games/immunition/screenshots/05_level3.png"
+version: { number: "3.0", year: 2026 }
+features:
+  pt:
+    - "Três armas, três células de defesa: linfócito, macrófago e neutrófilo"
+    - "Sistema de memória: use o símbolo certo para causar muito mais dano"
+    - "Tutorial guiado e três fases dentro do corpo humano"
+    - "Inimigos que infectam células e depois vêm atrás de você"
+  en:
+    - "Three weapons, three defense cells: lymphocyte, macrophage and neutrophil"
+    - "Memory system: match the right symbol to deal much more damage"
+    - "Guided tutorial and three levels inside the human body"
+    - "Enemies that infect cells and then come after you"
+rating: { age: 6, source: autoclassificacao }  # provisória
+links:
+  itch: "https://veggi3.itch.io/immunition-final"
+  play_web: "https://veggi3.itch.io/immunition-final"
+  source: "https://github.com/MrVeGGi3/Immunition-2.0.-2024-"
+  donate: "https://veggi3.itch.io/immunition-final/donate"
+credits:
+  - name: "Matheus Veras Soares"
+    role: { pt: "Programação e som", en: "Programming & sound" }
+    link: "https://veggi3.itch.io"
+  - name: "Lucas Camillo dos Reis"
+    role: { pt: "Game design, arte 3D e level design", en: "Game design, 3D art & level design" }
+    link: "https://khamilloking.itch.io/"
+  - name: "Daniel Marto da Silva"
+    role: { pt: "Arte 2D, UI/UX e animação", en: "2D art, UI/UX & animation" }
+    link: "https://frappuberry.itch.io/"
+  - name: "Pedro Jorge Veloso Ferreira Achetta"
+    role: { pt: "Roteiro", en: "Writing" }
+    link: "https://pj-achetta.itch.io/"

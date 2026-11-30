@@ -1,0 +1,9 @@
+# Slugs com QR já impresso pelo SEB (techdragons.dev.br/c?jogo=<slug>&midia=<midia>).
+# Contrato permanente (ADR-0005): todo slug daqui precisa ter data/games/<slug>.yaml.
+# Ao imprimir uma mídia nova, acrescente o slug. Remover exige decisão consciente.
+#
+# Exemplo:
+# - slug: immunition
+#   desde: 2027-01-15      # data da 1ª impressão
+#   midias: [dvd, label]   # dvd | bluray | cd | label | switch | pendrive | microsd
+[]

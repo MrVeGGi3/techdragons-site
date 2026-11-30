@@ -7,7 +7,20 @@ Estúdio independente brasileiro de jogos. O site reúne a home do estúdio, as 
 ## Status
 Página provisória no ar. O gerador estático (Python + Jinja2) está em desenvolvimento.
 
+## Desenvolvimento
+Requer [uv](https://docs.astral.sh/uv/).
+
+```sh
+uv sync                     # instala as dependências travadas no uv.lock
+uv run sitecreator check    # valida os arquivos de data/
+uv run pytest               # testes
+uv run ruff check .         # lint
+```
+
 ## Estrutura
+- `data/` — conteúdo do site em YAML (`creator.yaml`, `games/<slug>.yaml`, `impressos.yaml`)
+- `src/sitecreator/` — gerador (modelos pydantic e validação)
+- `tests/` — testes do gerador
 - `static/` — arquivos servidos como estão (página provisória, ícones, `CNAME`)
 - `assets/` — imagens-fonte originais (marca e jogos)
 - `tools/` — scripts avulsos (vetorização do logo, ícone)
