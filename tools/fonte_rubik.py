@@ -3,7 +3,8 @@
 Fonte original: google/fonts, ofl/rubik/Rubik[wght].ttf (licença OFL, ver static/fonts/OFL.txt).
 Uso (o .ttf baixado fica fora do repositório):
 
-    uv run --with fonttools --with brotli tools/fonte_rubik.py <Rubik[wght].ttf> static/fonts/rubik-black.woff2
+    uv run --no-project --with fonttools --with brotli python tools/fonte_rubik.py \
+        <Rubik[wght].ttf> static/fonts/rubik-black.woff2
 """
 
 import sys

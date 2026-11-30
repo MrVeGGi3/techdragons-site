@@ -9,12 +9,16 @@ import shutil
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from markupsafe import Markup
 
 from .data import SiteData, load
 from .i18n import LANGS, UI, Lang, tr
+from .images import ImagePipeline
+from .models import Midia
+from .vcard import vcard
 
 # Extensões que o molde pode servir direto de assets/. Imagens raster passam pelo
 # pipeline de WebP (ainda não implementado): nunca copiar os originais em alta.
@@ -41,12 +45,18 @@ def csp(goatcounter: str) -> str:
     )
 
 
+def entidades(texto: str) -> Markup:
+    """Escreve cada caractere como entidade HTML: atrapalha robôs que coletam e-mails."""
+    return Markup("".join(f"&#{ord(c)};" for c in texto))
+
+
 @dataclass
 class Page:
     path: str  # caminho sem prefixo de idioma, sempre terminando em "/" (ex.: "/", "/jogos/")
     template: str
     section: str | None = None  # item do menu marcado com aria-current
     title: dict[str, str] | None = None  # por idioma; None = só o nome do estúdio
+    noindex: bool = False  # /c: a página de busca é a home (docs: SEO)
     ctx: dict[str, Any] = field(default_factory=dict)
 
 
@@ -66,6 +76,8 @@ class Builder:
             lstrip_blocks=True,
             keep_trailing_newline=True,
         )
+        self.env.filters["entidades"] = entidades
+        self.images = ImagePipeline(self.root, self.out)
 
     def asset(self, rel: str) -> str:
         """URL pública de um arquivo de assets/ (registrado para cópia)."""
@@ -78,7 +90,10 @@ class Builder:
         return "/" + rel
 
     def pages(self) -> list[Page]:
-        return [Page("/", "home.html", section="inicio")]
+        return [
+            Page("/", "home.html", section="inicio"),
+            Page("/c/", "c.html", noindex=True),
+        ]
 
     def render(self, page: Page, lang: Lang) -> str:
         cfg = self.site.creator.site
@@ -93,9 +108,12 @@ class Builder:
             "t": lambda v: tr(v, lang),
             "url": url,
             "asset": self.asset,
+            "picture": self.images.picture,
             "creator": self.site.creator,
             "studio": self.site.creator.studio,
+            "developer": self.site.creator.developer,
             "games": self.site.games,
+            "midias": get_args(Midia),
             "page": page,
             "page_title": (page.title or {}).get(lang.code),
             "canonical": cfg.base_url + url(page.path),
@@ -120,6 +138,10 @@ class Builder:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text(self.render(page, lang), encoding="utf-8")
                 escritos.append(dest)
+        if self.site.creator.site.vcard:
+            vcf = self.out / "contato.vcf"
+            vcf.write_bytes(vcard(self.site.creator).encode())
+            escritos.append(vcf)
         for rel in sorted(self._assets):
             dest = self.out / rel
             dest.parent.mkdir(parents=True, exist_ok=True)

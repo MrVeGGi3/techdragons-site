@@ -11,3 +11,6 @@ media-output/
 
 # Site gerado
 _site/
+
+# Cache das imagens geradas (WebP)
+.cache/

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{#
+  /c: página aberta pelo QR das mídias físicas (docs: Pagina do QR (c)).
+  URL permanente (ADR-0005): /c?jogo=<slug>&midia=<formato>.
+  Sem JS a página funciona igual, só sem o destaque. O c.js nunca insere valores da URL no HTML.
+#}
+{% block analytics %}
+{# O count.js usaria o <link rel=canonical> e perderia jogo/midia: o c.js define o caminho
+   (só com valores validados) e carrega o count.js depois. #}
+<script defer src="/js/c.js"></script>
+{% endblock %}
+{% block main %}
+<div class="c" data-c data-base="{{ url('/c/') }}" data-midias="{{ midias | join(' ') }}" data-goatcounter="{{ goatcounter }}">
+
+<section class="c-topo">
+  <picture>
+    <source srcset="{{ asset(studio.logo) }}" media="(prefers-color-scheme: light)">
+    <img class="c-logo" src="{{ asset(studio.logo_dark) }}" alt="{{ studio.name }}" width="341" height="376">
+  </picture>
+  <h1>{{ ui.c_titulo }}</h1>
+  <p class="lead">{{ t(studio.tagline) }}</p>
+</section>
+
+<section aria-labelledby="c-jogos">
+  <h2 id="c-jogos">{{ ui.jogos }}</h2>
+  <p class="c-sub">{{ ui.c_boas_vindas }}</p>
+  <ul class="c-jogos" data-c-jogos>
+    {% for game in games %}
+    {% set capa = picture(game.cover, [400, 800], aspect=(16, 9)) %}
+    <li class="c-jogo" data-slug="{{ game.slug }}">
+      <p class="c-selo" hidden>{{ ui.c_destaque }}</p>
+      <img class="c-capa" src="{{ capa.src }}" srcset="{{ capa.srcset }}" sizes="(min-width: 44rem) 40rem, 100vw"
+           width="{{ capa.width }}" height="{{ capa.height }}" alt="{{ game.title }}"{% if not loop.first %} loading="lazy"{% endif %}>
+      <div class="c-jogo-texto">
+        <h3>{{ game.title }}</h3>
+        <p class="c-tagline">{{ t(game.tagline) }}</p>
+        <p>{{ t(game.description) }}</p>
+        <div class="botoes">
+          {% if game.links.play_web %}
+          <a class="botao" href="{{ game.links.play_web }}">{{ ui.jogar }}</a>
+          {% endif %}
+          {% if game.links.itch and game.links.itch != game.links.play_web %}
+          <a class="botao botao-secundario" href="{{ game.links.itch }}">{{ ui.ver_itch }}</a>
+          {% elif game.links.itch and not game.links.play_web %}
+          <a class="botao" href="{{ game.links.itch }}">{{ ui.ver_itch }}</a>
+          {% endif %}
+          {% if game.links.steam %}
+          <a class="botao botao-secundario" href="{{ game.links.steam }}">Steam</a>
+          {% endif %}
+          <a class="botao botao-secundario" href="{{ url('/jogos/' ~ game.slug ~ '/') }}">{{ ui.c_ver_jogo }}</a>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="c-dev" aria-labelledby="c-dev">
+  <h2 id="c-dev">{{ ui.c_dev }}</h2>
+  {% set avatar = picture(developer.avatar, [96, 192]) %}
+  <div class="c-dev-cartao">
+    <img class="c-avatar" src="{{ avatar.src }}" srcset="{{ avatar.srcset }}" sizes="96px"
+         width="96" height="96" alt="{{ developer.name }}" loading="lazy">
+    <div>
+      <h3>{{ developer.name }} <span class="handle">({{ developer.handle }})</span></h3>
+      <p class="c-role">{{ t(developer.role) }}</p>
+      <p>{{ t(developer.bio_short) }}</p>
+      <ul class="links-inline">
+        {% if developer.links.github %}<li><a href="{{ developer.links.github }}">GitHub</a></li>{% endif %}
+        {% if developer.links.linkedin %}<li><a href="{{ developer.links.linkedin }}">LinkedIn</a></li>{% endif %}
+        {% if developer.links.itch %}<li><a href="{{ developer.links.itch }}">itch.io</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="c-contato">
+  <h2 id="c-contato">{{ ui.contato }}</h2>
+  <p class="c-email"><a href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ studio.email | entidades }}</a></p>
+  <div class="botoes">
+    <a class="botao" href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ ui.mandar_email }}</a>
+    {% if creator.site.vcard %}
+    <a class="botao botao-secundario" href="/contato.vcf" download="techdragons.vcf">{{ ui.salvar_contato }}</a>
+    {% endif %}
+  </div>
+</section>
+
+<section aria-labelledby="c-imprensa">
+  <h2 id="c-imprensa">{{ ui.c_imprensa }}</h2>
+  <p>{{ ui.c_imprensa_texto }}</p>
+  <p><a class="botao botao-secundario" href="{{ url('/press/') }}">{{ ui.press }}</a></p>
+</section>
+
+{% if studio.links.support and studio.links.support.kofi %}
+<section aria-labelledby="c-apoie">
+  <h2 id="c-apoie">{{ ui.apoie }}</h2>
+  <p><a class="botao" href="{{ studio.links.support.kofi }}">{{ ui.c_apoiar_kofi }}</a></p>
+</section>
+{% endif %}
+
+</div>
+{% endblock %}

@@ -130,6 +130,36 @@ a:hover { text-decoration-thickness: 2px; }
 .botao:hover { filter: brightness(1.08); }
 .botao-secundario { background: transparent; color: var(--text); border: 2px solid var(--border); }
 
+.botoes { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; }
+.links-inline { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; }
+.links-inline a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* /c: página do QR (celular primeiro, coluna única) */
+.c { max-width: 40rem; margin: 0 auto; }
+.c > section { margin-bottom: 2.5rem; }
+.c-topo { text-align: center; }
+.c-logo { width: min(140px, 40vw); margin-bottom: 1rem; }
+.c-sub { color: var(--muted); }
+.c-jogos { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.c-jogo { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.c-jogo-destaque { border: 2px solid var(--accent); }
+.c-selo {
+  margin: 0; padding: .4rem 1rem; background: var(--accent); color: var(--on-accent);
+  font-weight: 700; font-size: .9rem; text-align: center;
+}
+.c-capa { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--border); }
+.c-jogo-texto { padding: 1rem 1.25rem 1.25rem; }
+.c-jogo-texto p { margin-bottom: .5rem; }
+.c-tagline { color: var(--accent); font-weight: 700; }
+.c-dev-cartao { display: flex; gap: 1rem; align-items: flex-start; }
+.c-avatar { width: 96px; height: 96px; border-radius: 50%; flex: none; }
+.c-role { color: var(--muted); margin-bottom: .5rem; }
+.handle { font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: 1rem; }
+.c-email { font-size: 1.125rem; overflow-wrap: anywhere; }
+@media (max-width: 24rem) {
+  .c-dev-cartao { flex-direction: column; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
