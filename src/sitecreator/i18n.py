@@ -85,7 +85,8 @@ UI: dict[str, dict[str, str]] = {
     },
 }
 
-assert UI["pt"].keys() == UI["en"].keys(), "textos de interface pt/en desalinhados"
+if UI["pt"].keys() != UI["en"].keys():
+    raise RuntimeError("textos de interface pt/en desalinhados")
 
 
 def tr(value: Text | TextList | None, lang: Lang) -> str | list[str]:

@@ -215,3 +215,27 @@ def test_js_midia_sozinha_vai_pro_analytics(servidor):
     dom = _dom(servidor, "/c/?midia=pendrive")
     assert "c-jogo-destaque" not in dom
     assert 'data-contado="/c/?midia=pendrive"' in dom
+
+
+# --- verificador de links internos (tools/links_internos.py) ------------------------
+
+
+def test_links_internos(tmp_path: Path):
+    from links_internos import verificar as links
+
+    (tmp_path / "en").mkdir()
+    (tmp_path / "css").mkdir()
+    (tmp_path / "css/a.css").write_text("", encoding="utf-8")
+    (tmp_path / "en/index.html").write_text("", encoding="utf-8")
+    (tmp_path / "index.html").write_text(
+        '<a href="/en/">ok</a><a href="#x">ok</a><a href="https://x.dev/nada">externo</a>'
+        '<a href="&#109;ailto:a@b.c">ok</a><link href="/css/a.css?v=1">'
+        '<img src="/img/falta.webp" srcset="/css/a.css 1w, /img/falta2.webp 2w">'
+        '<a href="/sobre/">quebrado</a>',
+        encoding="utf-8",
+    )
+    assert links(tmp_path) == [
+        "/img/falta.webp  (em index.html)",
+        "/img/falta2.webp  (em index.html)",
+        "/sobre/  (em index.html)",
+    ]

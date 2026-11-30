@@ -146,7 +146,8 @@ def load(root: Path) -> SiteData:
     if errors:
         raise DataError(errors)
 
-    assert creator is not None
+    if creator is None:  # inalcançável: sem creator, `errors` não estaria vazio
+        raise DataError(["data/creator.yaml: não carregado"])
     warnings += [f"data/creator.yaml: sem tradução en em {c}" for c in _sem_ingles(creator)]
     for g in games:
         warnings += [f"data/games/{g.slug}.yaml: sem tradução en em {c}" for c in _sem_ingles(g)]

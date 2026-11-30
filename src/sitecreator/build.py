@@ -47,7 +47,8 @@ def csp(goatcounter: str) -> str:
 
 def entidades(texto: str) -> Markup:
     """Escreve cada caractere como entidade HTML: atrapalha robôs que coletam e-mails."""
-    return Markup("".join(f"&#{ord(c)};" for c in texto))
+    # Seguro: a saída só tem entidades numéricas (&#NNN;), nunca texto cru
+    return Markup("".join(f"&#{ord(c)};" for c in texto))  # noqa: S704
 
 
 @dataclass

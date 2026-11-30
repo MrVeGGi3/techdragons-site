@@ -3,16 +3,21 @@ name: deploy
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 env:
+  # Enquanto "false", o site novo é gerado e validado, mas quem vai ao ar é a página provisória
+  # (e link interno quebrado só gera aviso). Virar para "true" quando jogo, sobre, contato,
+  # press e privacidade existirem: aí link quebrado passa a barrar o deploy.
+  SITE_NOVO: "false"
   GITLEAKS_VERSION: "8.30.1"
   GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
 
@@ -32,22 +37,62 @@ jobs:
           echo "${GITLEAKS_SHA256}  ${f}" | sha256sum -c -
           tar -xzf "$f" gitleaks
           ./gitleaks git --redact --verbose .
+          rm -f gitleaks "$f"
 
-      - name: Montar _site (página provisória)
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.11.29"
+          enable-cache: true
+
+      - name: Dependências (travadas no uv.lock)
+        run: uv sync --frozen
+
+      - name: Lint
         run: |
-          mkdir -p _site
-          cp -r static/. _site/
-          cp provisorio/index.html provisorio/style.css _site/
-          cp assets/brand/techdragons-logo-escuro.svg _site/
-          test -f _site/CNAME && test -f _site/index.html
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Dados (data/)
+        run: uv run sitecreator check
+
+      - name: Testes (inclui o c.js no Chrome)
+        run: uv run pytest -q
+
+      - name: Build
+        run: uv run sitecreator build
+
+      - name: Contrato da /c com as mídias impressas (ADR-0005)
+        run: uv run python tools/contrato_c.py _site data/impressos.yaml
+
+      - name: Links internos
+        run: |
+          if [ "$SITE_NOVO" = "true" ]; then
+            uv run python tools/links_internos.py _site
+          else
+            uv run python tools/links_internos.py _site --avisar
+          fi
+
+      - name: Montar o que vai ao ar
+        run: |
+          if [ "$SITE_NOVO" = "true" ]; then
+            mv _site publicar
+          else
+            mkdir -p publicar
+            cp static/CNAME static/favicon.svg static/favicon.ico static/apple-touch-icon.png \
+               static/icon-192.png static/icon-512.png static/icon-maskable-512.png static/robots.txt publicar/
+            cp provisorio/index.html provisorio/style.css publicar/
+            cp assets/brand/techdragons-logo-escuro.svg publicar/
+          fi
+          test -f publicar/CNAME && test -f publicar/index.html
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.event_name != 'pull_request'
         with:
-          path: _site
+          path: publicar
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
