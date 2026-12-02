@@ -17,7 +17,7 @@ env:
   # Enquanto "false", o site novo é gerado e validado, mas quem vai ao ar é a página provisória
   # (e link interno quebrado só gera aviso). Virar para "true" quando jogo, sobre, contato,
   # press e privacidade existirem: aí link quebrado passa a barrar o deploy.
-  SITE_NOVO: "false"
+  SITE_NOVO: "true"
   GITLEAKS_VERSION: "8.30.1"
   GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
 
