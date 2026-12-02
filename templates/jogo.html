@@ -10,7 +10,7 @@
     <p class="texto">{{ t(game.description) }}</p>
     {{ m.botoes_jogo(game) }}
     {% if game.trailer %}
-    <p><a href="{{ game.trailer }}">{{ ui.trailer }}</a></p>
+    <p>{{ m.link_externo(game.trailer, ui.trailer) }}</p>
     {% endif %}
   </header>
 
@@ -88,7 +88,7 @@
     <ul class="creditos">
       {% for c in game.credits %}
       <li>
-        {% if c.link %}<a href="{{ c.link }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}
+        {% if c.link %}{{ m.link_externo(c.link, c.name) }}{% else %}{{ c.name }}{% endif %}
         <span>{{ t(c.role) }}</span>
       </li>
       {% endfor %}
@@ -98,8 +98,8 @@
   <section aria-labelledby="titulo-mais">
     <h2 id="titulo-mais" class="visualmente-oculto">{{ ui.links }}</h2>
     <ul class="links-inline">
-      {% if game.links.source %}<li><a href="{{ game.links.source }}">{{ ui.codigo_fonte }}</a></li>{% endif %}
-      {% if game.links.donate %}<li><a href="{{ game.links.donate }}">{{ ui.doar }}</a></li>{% endif %}
+      {% if game.links.source %}<li>{{ m.link_externo(game.links.source, ui.codigo_fonte) }}</li>{% endif %}
+      {% if game.links.donate %}<li>{{ m.link_externo(game.links.donate, ui.doar) }}</li>{% endif %}
       <li><a href="{{ url('/press/') }}#jogo-{{ game.slug }}">{{ ui.press_jogo }}</a></li>
     </ul>
   </section>

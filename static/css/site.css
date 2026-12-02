@@ -200,6 +200,16 @@ div.download-previa img { max-height: 100%; width: auto; }
 .links-inline { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; }
 .links-inline a { display: inline-flex; align-items: center; min-height: 44px; }
 
+/* Ícones das marcas externas (SVG embutido, cor do texto do link) */
+.icone { width: 1.15em; height: 1.15em; flex: none; fill: currentColor; vertical-align: -.2em; }
+.link-icone, .botao { gap: .45em; }
+.link-icone { display: inline-flex; align-items: center; }
+.link-icone .icone { vertical-align: 0; }
+
+.politica { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.25rem; margin: 1.5rem 0 2rem; }
+.politica h2 { margin-bottom: .5rem; }
+.politica p { margin: 0; }
+
 /* /c: página do QR (celular primeiro, coluna única) */
 .c { max-width: 40rem; margin: 0 auto; }
 .c > section { margin-bottom: 2.5rem; }

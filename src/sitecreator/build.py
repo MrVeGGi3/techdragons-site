@@ -6,7 +6,10 @@ A exceção é /404.html: o GitHub Pages serve um arquivo só, então ele é bil
 
 from __future__ import annotations
 
+import hashlib
+import io
 import shutil
+import zipfile
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -16,15 +19,19 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from markupsafe import Markup
 
 from .data import SiteData, load
-from .i18n import LANGS, PLATAFORMAS, PRECOS, PT, UI, Lang, data_lancamento, rotulo, tr
+from .i18n import EN, LANGS, PLATAFORMAS, PRECOS, PT, UI, Lang, data_lancamento, rotulo, tr
+from .icones import icone, icone_url
 from .images import ImagePipeline
-from .models import Midia
+from .models import Game, Midia
 from .vcard import vcard
 
 # Extensões que o molde pode servir direto de assets/. Imagens raster passam pelo
 # pipeline de WebP: os originais em alta só saem como download explícito do press kit.
 ASSET_DIRETO = {".svg"}
 DOWNLOAD_PREFIXO = "press/arquivos"
+LOGO_MONO = "assets/brand/techdragons-logo-mono.svg"
+# Data fixa dentro dos zips: o mesmo conteúdo gera sempre os mesmos bytes
+ZIP_DATA = (1980, 1, 1, 0, 0, 0)
 
 
 def csp(goatcounter: str) -> str:
@@ -53,6 +60,17 @@ def entidades(texto: str) -> Markup:
     return Markup("".join(f"&#{ord(c)};" for c in texto))  # noqa: S704
 
 
+def zip_deterministico(arquivos: dict[str, bytes]) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for nome, conteudo in arquivos.items():
+            info = zipfile.ZipInfo(nome, date_time=ZIP_DATA)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, conteudo, compresslevel=9)
+    return buf.getvalue()
+
+
 def tamanho(n: int) -> str:
     return f"{n / 1_000_000:.1f} MB" if n >= 1_000_000 else f"{max(1, round(n / 1000))} KB"
 
@@ -77,6 +95,7 @@ class Builder:
     site: SiteData
     _assets: set[str] = field(default_factory=set)
     _downloads: set[str] = field(default_factory=set)
+    _zips: dict[str, bytes] = field(default_factory=dict)  # URL -> bytes
 
     def __post_init__(self) -> None:
         self.env = Environment(
@@ -89,6 +108,11 @@ class Builder:
         )
         self.env.filters["entidades"] = entidades
         self.images = ImagePipeline(self.root, self.out)
+
+    def estatico(self, rel: str) -> str:
+        """URL de static/ com ?v=<hash>: mudou o arquivo, o navegador baixa de novo."""
+        h = hashlib.sha256((self.root / "static" / rel).read_bytes()).hexdigest()[:10]
+        return f"/{rel}?v={h}"
 
     def asset(self, rel: str) -> str:
         """URL pública de um arquivo de assets/ (registrado para cópia)."""
@@ -112,6 +136,62 @@ class Builder:
             "formato": p.suffix.lstrip(".").upper(),
             "tamanho": tamanho(p.stat().st_size),
         }
+
+    def _com_png(self, rels: list[str]) -> list[str]:
+        """Cada arquivo e, se houver, o PNG irmão de um SVG (ex.: logo.svg + logo.png)."""
+        saida = []
+        for rel in rels:
+            saida.append(rel)
+            png = Path(rel).with_suffix(".png")
+            if Path(rel).suffix == ".svg" and (self.root / png).is_file():
+                saida.append(png.as_posix())
+        return saida
+
+    def _pacote(self, nome: str, pasta: str, rels: list[str], creditos: str) -> dict[str, str]:
+        url = f"/{DOWNLOAD_PREFIXO}/{nome}"
+        if url not in self._zips:
+            arquivos = {f"{pasta}/CREDITOS.txt": creditos.encode()}
+            base = Path(rels[0]).parent
+            for rel in rels:
+                p = Path(rel)
+                dentro = p.relative_to(base) if p.is_relative_to(base) else Path(p.name)
+                arquivos[f"{pasta}/{dentro.as_posix()}"] = (self.root / rel).read_bytes()
+            self._zips[url] = zip_deterministico(arquivos)
+        return {"url": url, "formato": "ZIP", "tamanho": tamanho(len(self._zips[url]))}
+
+    def _rodape_creditos(self) -> list[str]:
+        studio = self.site.creator.studio
+        press = self.site.creator.site.base_url + "/press/"
+        linhas = []
+        for lang in (PT, EN):
+            linhas += ["", f"{UI[lang.code]['politica_uso']}:", tr(studio.press_policy, lang)]
+        linhas += ["", f"Press kit: {press}", f"Contato / Contact: {studio.email}", ""]
+        return linhas
+
+    def pacote_logos(self) -> dict[str, str]:
+        studio = self.site.creator.studio
+        rels = self._com_png(
+            [studio.logo, studio.logo_dark, LOGO_MONO, studio.icon, studio.icon_dark]
+        )
+        ano = date.today().year
+        texto = [
+            f"{studio.name} — logos",
+            "",
+            f"{UI[PT.code]['logo_por']} {studio.logo_credit}.",
+            f"{UI[EN.code]['logo_por']} {studio.logo_credit}.",
+            f"© {studio.founded}\u2013{ano} {studio.name}. Todos os direitos reservados. "
+            "All rights reserved.",
+            *self._rodape_creditos(),
+        ]
+        return self._pacote("techdragons-logos.zip", "techdragons-logos", rels, "\n".join(texto))
+
+    def pacote_jogo(self, game: Game) -> dict[str, str]:
+        rels = [game.cover, *self._com_png([game.logo] if game.logo else []), *game.screenshots]
+        texto = [f"{game.title} — press kit", "", "Créditos / Credits:"]
+        for c in game.credits:
+            texto.append(f"- {c.name} — {tr(c.role, PT)} / {tr(c.role, EN)}")
+        texto += self._rodape_creditos()
+        return self._pacote(f"{game.slug}-press.zip", f"{game.slug}-press", rels, "\n".join(texto))
 
     def pages(self) -> list[Page]:
         pages = [
@@ -158,7 +238,12 @@ class Builder:
             "t": lambda v: tr(v, lang),
             "url": url,
             "asset": self.asset,
+            "estatico": self.estatico,
             "download": self.download,
+            "pacote_logos": self.pacote_logos,
+            "pacote_jogo": self.pacote_jogo,
+            "icone": icone,
+            "icone_url": icone_url,
             "picture": self.images.picture,
             "plataforma": lambda p: rotulo(PLATAFORMAS, p, lang),
             "preco": lambda p: rotulo(PRECOS, p, lang),
@@ -207,6 +292,10 @@ class Builder:
             dest = self.out / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(self.root / rel, dest)
+        for url, conteudo in sorted(self._zips.items()):
+            dest = self.out / url.lstrip("/")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(conteudo)
         for rel in sorted(self._downloads):
             dest = self.out / self.download(rel)["url"].lstrip("/")
             dest.parent.mkdir(parents=True, exist_ok=True)

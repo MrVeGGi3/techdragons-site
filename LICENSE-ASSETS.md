@@ -13,4 +13,6 @@ Os arquivos abaixo **não** são licenciados para reutilização. Todos os direi
 
 Uso pela imprensa: veja o press kit em <https://techdragons.dev.br/press> (quando publicado) ou escreva para o estúdio.
 
+Os ícones de GitHub, itch.io, Ko-fi, Steam e YouTube em `src/sitecreator/icones.py` vêm do [Simple Icons](https://simpleicons.org) (CC0 1.0). As marcas pertencem aos respectivos donos e aparecem só para identificar o destino dos links.
+
 Fontes de terceiros incluídas no futuro (por exemplo, Rubik, licença SIL OFL 1.1) seguem a própria licença, com o arquivo `OFL.txt` ao lado.

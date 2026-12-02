@@ -20,7 +20,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/rubik-black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="{{ estatico('css/site.css') }}">
 {% if page.noindex %}
 <meta name="robots" content="noindex, follow">
 {% endif %}
@@ -55,9 +55,9 @@
 </main>
 <footer class="rodape">
   <ul class="links-inline">
-    <li><a href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ studio.email | entidades }}</a></li>
-    {% if studio.links.itch %}<li><a href="{{ studio.links.itch }}">itch.io</a></li>{% endif %}
-    {% if studio.links.support and studio.links.support.kofi %}<li><a href="{{ studio.links.support.kofi }}">Ko-fi</a></li>{% endif %}
+    <li><a class="link-icone" href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ icone("email") }}{{ studio.email | entidades }}</a></li>
+    {% if studio.links.itch %}<li><a class="link-icone" href="{{ studio.links.itch }}">{{ icone_url(studio.links.itch) }}itch.io</a></li>{% endif %}
+    {% if studio.links.support and studio.links.support.kofi %}<li><a class="link-icone" href="{{ studio.links.support.kofi }}">{{ icone("kofi") }}Ko-fi</a></li>{% endif %}
     <li><a href="{{ url('/press/') }}">{{ ui.press }}</a></li>
     <li><a href="{{ url('/privacidade/') }}">{{ ui.privacidade }}</a></li>
   </ul>

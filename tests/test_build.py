@@ -15,6 +15,13 @@ from sitecreator.data import load
 
 ROOT = Path(__file__).resolve().parents[1]
 
+AUTORES_IMMUNITION = [
+    "Matheus Veras Soares",
+    "Lucas Camillo dos Reis",
+    "Daniel Marto da Silva",
+    "Pedro Jorge Veloso Ferreira Achetta",
+]
+
 # count.js do GoatCounter v2.7.0, copiado à mão (docs: Analytics, Supply Chain).
 # Se mudar, foi de propósito: atualize o hash junto com a versão.
 COUNT_JS_SHA256 = "030ad75a7c80a04107a9b91f79e4b1572da0a583a80a9b67e111b310da11cbe9"
@@ -258,3 +265,55 @@ def test_estudio_tem_um_fundador(site: Path):
         assert rotulo in estudio, rel
         for termo in ("Lucas", "Daniel", "cofund", "co-found"):
             assert termo not in estudio, (rel, termo)
+
+
+def test_icones_nos_links_externos(site: Path):
+    from sitecreator.icones import ICONES
+
+    for nome, caminho in ICONES.items():  # só comandos de desenho, nada que vire HTML
+        assert re.fullmatch(r"[MmLlHhVvCcSsQqTtAaZz0-9.,\- ]+", caminho), nome
+    for p in _paginas(site):
+        c = _parse(p)
+        svgs = c.find("svg", **{"class": "icone"})
+        assert svgs, p  # rodapé: e-mail, itch.io e Ko-fi
+        assert all(s.get("aria-hidden") == "true" for s in svgs), p
+    contato = _html(site, "contato/index.html")
+    for destino in ("github.com", "linkedin.com", "itch.io", "ko-fi.com"):
+        trecho = contato.split(destino, 1)[1][:200]
+        assert '<svg class="icone"' in trecho, destino
+
+
+def test_press_kit_politica_e_zips(site: Path):
+    import zipfile
+
+    pt = _html(site, "press/index.html")
+    en = _html(site, "en/press/index.html")
+    assert "Política de uso" in pt and "monetizar" in pt
+    assert "Usage policy" in en and "monetize" in en
+    zips = {
+        "techdragons-logos.zip": ["CREDITOS.txt", "techdragons-logo.svg", "techdragons-logo.png"],
+        "immunition-press.zip": ["CREDITOS.txt", "cover.png", "logo.svg", "logo.png"],
+    }
+    for nome, esperados in zips.items():
+        assert f'href="/press/arquivos/{nome}" download' in pt, nome
+        with zipfile.ZipFile(site / "press/arquivos" / nome) as z:
+            pasta = nome.removesuffix(".zip")
+            nomes = z.namelist()
+            for e in esperados:
+                assert f"{pasta}/{e}" in nomes, (nome, e)
+            assert all(i.date_time == (1980, 1, 1, 0, 0, 0) for i in z.infolist())
+            creditos = z.read(f"{pasta}/CREDITOS.txt").decode()
+            assert "Política de uso" in creditos and "Usage policy" in creditos
+            if pasta == "techdragons-logos":
+                assert "Logo por Daniel Marto da Silva" in creditos
+            else:
+                assert sum(n.startswith(f"{pasta}/screenshots/") for n in nomes) == 5
+                for autor in AUTORES_IMMUNITION:
+                    assert autor in creditos, autor
+
+
+def test_css_com_versao(site: Path):
+    """O ?v= muda junto com o site.css: sem isso o navegador usa o CSS antigo do cache."""
+    h = hashlib.sha256((site / "css/site.css").read_bytes()).hexdigest()[:10]
+    for p in _paginas(site):
+        assert f'href="/css/site.css?v={h}"' in p.read_text(encoding="utf-8"), p

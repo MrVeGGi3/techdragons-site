@@ -10,9 +10,10 @@
 <section aria-labelledby="titulo-links">
   <h2 id="titulo-links">{{ ui.links }}</h2>
   <ul class="links-inline">
-    {% if studio.links.itch %}<li><a href="{{ studio.links.itch }}">itch.io</a></li>{% endif %}
-    {% if developer.links.github %}<li><a href="{{ developer.links.github }}">GitHub</a></li>{% endif %}
-    {% if developer.links.linkedin %}<li><a href="{{ developer.links.linkedin }}">LinkedIn</a></li>{% endif %}
+    {% if studio.links.itch %}<li>{{ m.link_externo(studio.links.itch, "itch.io") }}</li>{% endif %}
+    {% if developer.links.github %}<li>{{ m.link_externo(developer.links.github, "GitHub") }}</li>{% endif %}
+    {% if developer.links.linkedin %}<li>{{ m.link_externo(developer.links.linkedin, "LinkedIn") }}</li>{% endif %}
+    {% if studio.links.support and studio.links.support.kofi %}<li>{{ m.link_externo(studio.links.support.kofi, "Ko-fi") }}</li>{% endif %}
     <li><a href="{{ url('/press/') }}">{{ ui.press }}</a></li>
   </ul>
 </section>

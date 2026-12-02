@@ -5,6 +5,11 @@
 <h1>{{ ui.press }}</h1>
 <p class="lead-esq">{{ ui.press_intro }}</p>
 
+<section class="politica" aria-labelledby="titulo-politica">
+  <h2 id="titulo-politica">{{ ui.politica_uso }}</h2>
+  <p class="texto">{{ t(studio.press_policy) }}</p>
+</section>
+
 <section aria-labelledby="titulo-estudio">
   <h2 id="titulo-estudio">{{ ui.press_estudio }}</h2>
   <dl class="fatos">
@@ -24,6 +29,8 @@
 <section aria-labelledby="titulo-logos">
   <h2 id="titulo-logos">{{ ui.logos }}</h2>
   <p class="nota">{{ ui.logo_por }} {{ studio.logo_credit }}.</p>
+  {% set z = pacote_logos() %}
+  <p><a class="botao" href="{{ z.url }}" download>{{ ui.baixar_tudo }}</a> <span class="nota">{{ ui.zip_logos }} · {{ z.formato }}, {{ z.tamanho }}</span></p>
   <ul class="downloads">
     {% for rel, rotulo, fundo in [
       (studio.logo, ui.logo_principal, "claro"),
@@ -58,7 +65,7 @@
     {% if game.version %}<dt>{{ ui.versao }}</dt><dd>{{ game.version.number }} ({{ game.version.year }})</dd>{% endif %}
     <dt>{{ ui.preco }}</dt><dd>{{ preco(game.price) }}</dd>
     <dt>{{ ui.engine }}</dt><dd>{{ game.engine }}</dd>
-    {% if game.links.itch %}<dt>itch.io</dt><dd><a href="{{ game.links.itch }}">{{ game.links.itch.removeprefix("https://") }}</a></dd>{% endif %}
+    {% if game.links.itch %}<dt>itch.io</dt><dd><a class="link-icone" href="{{ game.links.itch }}">{{ icone_url(game.links.itch) }}{{ game.links.itch.removeprefix("https://") }}</a></dd>{% endif %}
   </dl>
   <p class="texto">{{ t(game.description) }}</p>
   {% if game.features %}
@@ -66,6 +73,8 @@
   {% endif %}
 
   <h3>{{ ui.baixar }}</h3>
+  {% set z = pacote_jogo(game) %}
+  <p><a class="botao" href="{{ z.url }}" download>{{ ui.baixar_tudo }}</a> <span class="nota">{{ ui.zip_jogo }} · {{ z.formato }}, {{ z.tamanho }}</span></p>
   <ul class="downloads">
     {% set k = download(game.cover) %}
     {% set kp = picture(game.cover, [400], aspect=(16, 9)) %}

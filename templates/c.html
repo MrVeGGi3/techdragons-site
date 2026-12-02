@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_macros.html" as m with context %}
 {#
   /c: página aberta pelo QR das mídias físicas (docs: Pagina do QR (c)).
   URL permanente (ADR-0005): /c?jogo=<slug>&midia=<formato>.
@@ -40,12 +41,12 @@
           <a class="botao" href="{{ game.links.play_web }}">{{ ui.jogar }}</a>
           {% endif %}
           {% if game.links.itch and game.links.itch != game.links.play_web %}
-          <a class="botao botao-secundario" href="{{ game.links.itch }}">{{ ui.ver_itch }}</a>
+          <a class="botao botao-secundario" href="{{ game.links.itch }}">{{ icone_url(game.links.itch) }}{{ ui.ver_itch }}</a>
           {% elif game.links.itch and not game.links.play_web %}
-          <a class="botao" href="{{ game.links.itch }}">{{ ui.ver_itch }}</a>
+          <a class="botao" href="{{ game.links.itch }}">{{ icone_url(game.links.itch) }}{{ ui.ver_itch }}</a>
           {% endif %}
           {% if game.links.steam %}
-          <a class="botao botao-secundario" href="{{ game.links.steam }}">Steam</a>
+          <a class="botao botao-secundario" href="{{ game.links.steam }}">{{ icone("steam") }}Steam</a>
           {% endif %}
           <a class="botao botao-secundario" href="{{ url('/jogos/' ~ game.slug ~ '/') }}">{{ ui.c_ver_jogo }}</a>
         </div>
@@ -66,9 +67,7 @@
       <p class="c-role">{{ t(developer.role) }}</p>
       <p>{{ t(developer.bio_short) }}</p>
       <ul class="links-inline">
-        {% if developer.links.github %}<li><a href="{{ developer.links.github }}">GitHub</a></li>{% endif %}
-        {% if developer.links.linkedin %}<li><a href="{{ developer.links.linkedin }}">LinkedIn</a></li>{% endif %}
-        {% if developer.links.itch %}<li><a href="{{ developer.links.itch }}">itch.io</a></li>{% endif %}
+        {{ m.links_dev() }}
       </ul>
     </div>
   </div>
@@ -94,7 +93,7 @@
 {% if studio.links.support and studio.links.support.kofi %}
 <section aria-labelledby="c-apoie">
   <h2 id="c-apoie">{{ ui.apoie }}</h2>
-  <p><a class="botao" href="{{ studio.links.support.kofi }}">{{ ui.c_apoiar_kofi }}</a></p>
+  <p><a class="botao" href="{{ studio.links.support.kofi }}">{{ icone("kofi") }}{{ ui.c_apoiar_kofi }}</a></p>
 </section>
 {% endif %}
 

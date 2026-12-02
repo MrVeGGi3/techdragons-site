@@ -99,6 +99,7 @@ class Studio(Model):
     founded: int = Field(ge=2000, le=2100)
     founders: list[Founder] = Field(min_length=1)
     logo_credit: str
+    press_policy: Text  # política de uso para vídeos/streams (press kit + CREDITOS.txt)
     location: Text
     email: str
     links: StudioLinks

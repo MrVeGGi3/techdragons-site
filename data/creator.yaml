@@ -21,6 +21,9 @@ studio:
   founders:
     - { name: "Matheus Veras", handle: "veggi3" }
   logo_credit: "Daniel Marto da Silva"
+  press_policy:  # press kit + CREDITOS.txt dos zips · docs/02-Conteudo/Press Kit.md
+    pt: "Pode usar! Você pode fazer vídeos, lives, matérias e reviews dos jogos do TechDragons e monetizar esse conteúdo (YouTube, Twitch, TikTok e outros), sem pedir autorização. Também pode usar os logos, a key art e as screenshots deste press kit nesse conteúdo. Só pedimos que cite o nome do jogo com um link para a página dele, e que não dê a entender que o TechDragons patrocina ou aprova o seu conteúdo sem combinar com a gente. Os jogos e as imagens não podem ser revendidos nem redistribuídos. Recebeu uma reivindicação de direitos autorais por causa de um jogo nosso? Escreva para o contato de imprensa que a gente resolve."
+    en: "Go for it! You can make videos, streams, articles and reviews of TechDragons games and monetize that content (YouTube, Twitch, TikTok and others) without asking for permission. You can also use the logos, key art and screenshots from this press kit in that content. We only ask that you name the game with a link to its page, and that you don't imply TechDragons sponsors or endorses your content without talking to us first. The games and images may not be resold or redistributed. Got a copyright claim because of one of our games? Write to the press contact and we'll sort it out."
   location: { pt: "Brasil", en: "Brazil" }  # nunca endereço
   email: "contato@techdragons.dev.br"
   links:
