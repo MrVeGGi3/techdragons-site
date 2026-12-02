@@ -243,3 +243,18 @@ def test_press_kit_downloads(site: Path):
         assert (site / h.lstrip("/")).is_file(), h
     assert "Logo por Daniel Marto da Silva" in html
     assert 'id="jogo-immunition"' in html  # âncora usada pela página do jogo
+
+
+def test_estudio_tem_um_fundador(site: Path):
+    """Lucas e Daniel aparecem só nos créditos do Immunition e (Daniel) no do logo."""
+    for rel in ("index.html", "en/index.html", "sobre/index.html", "en/sobre/index.html"):
+        html = _html(site, rel)
+        for termo in ("Lucas Camillo dos Reis", "cofund", "co-found"):
+            assert termo not in html, (rel, termo)
+    rotulos = {"press/index.html": "<dt>Fundador</dt>", "en/press/index.html": "<dt>Founder</dt>"}
+    for rel, rotulo in rotulos.items():
+        html = _html(site, rel)
+        estudio = html.split('id="titulo-estudio"')[1].split('id="titulo-logos"')[0]
+        assert rotulo in estudio, rel
+        for termo in ("Lucas", "Daniel", "cofund", "co-found"):
+            assert termo not in estudio, (rel, termo)

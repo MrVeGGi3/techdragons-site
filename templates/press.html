@@ -10,7 +10,7 @@
   <dl class="fatos">
     <dt>{{ ui.nome }}</dt><dd>{{ studio.name }}</dd>
     <dt>{{ ui.fundacao }}</dt><dd>{{ studio.founded }}</dd>
-    <dt>{{ ui.fundadores }}</dt>
+    <dt>{{ ui.fundadores if studio.founders | length > 1 else ui.fundador }}</dt>
     <dd>{% for f in studio.founders %}{{ f.name }}{% if f.handle %} ({{ f.handle }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
     <dt>{{ ui.local }}</dt><dd>{{ t(studio.location) }}</dd>
     <dt>{{ ui.site }}</dt><dd><a href="{{ creator.site.base_url }}">{{ creator.site.domain }}</a></dd>

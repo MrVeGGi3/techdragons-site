@@ -128,6 +128,7 @@ _PAGINAS: dict[str, tuple[str, str]] = {
     "press_estudio": ("Estúdio", "Studio"),
     "nome": ("Nome", "Name"),
     "fundacao": ("Fundação", "Founded"),
+    "fundador": ("Fundador", "Founder"),
     "fundadores": ("Fundadores", "Founders"),
     "local": ("Local", "Based in"),
     "site": ("Site", "Website"),

@@ -8,11 +8,11 @@ studio:
     pt: "Jogos indie forjados no fogo do dragão."
     en: "Indie games forged in dragon fire."
   description:  # curta (~140 caracteres): rodapé, og:description, press kit
-    pt: "TechDragons é um estúdio independente brasileiro de jogos, fundado em 2024 por três desenvolvedores."
-    en: "TechDragons is an independent Brazilian game studio founded in 2024 by three developers."
+    pt: "TechDragons é um estúdio independente brasileiro de jogos, fundado em 2024 por Matheus Veras (veggi3)."
+    en: "TechDragons is an independent Brazilian game studio founded in 2024 by Matheus Veras (veggi3)."
   description_long:  # home "Sobre o estúdio" + press kit
-    pt: "O TechDragons é um estúdio independente brasileiro, fundado em 2024 por Matheus Veras (veggi3), Lucas Camillo dos Reis e Daniel Marto da Silva. Fazemos jogos que misturam diversão e aprendizado, como Immunition, um FPS educativo sobre o sistema imunológico. Alguns projetos são coletivos e outros são individuais, e cada jogo traz os créditos de quem o fez."
-    en: "TechDragons is an independent Brazilian studio founded in 2024 by Matheus Veras (veggi3), Lucas Camillo dos Reis and Daniel Marto da Silva. We make games that blend fun and learning, like Immunition, an educational FPS about the immune system. Some projects are team efforts and some are solo, and every game credits the people who made it."
+    pt: "O TechDragons é um estúdio independente brasileiro, fundado em 2024 por Matheus Veras (veggi3). Fazemos jogos que misturam diversão e aprendizado, como Immunition, um FPS educativo sobre o sistema imunológico. Alguns projetos são coletivos e outros são individuais, e cada jogo traz os créditos de quem o fez."
+    en: "TechDragons is an independent Brazilian studio founded in 2024 by Matheus Veras (veggi3). We make games that blend fun and learning, like Immunition, an educational FPS about the immune system. Some projects are team efforts and some are solo, and every game credits the people who made it."
   logo: "assets/brand/techdragons-logo.svg"
   logo_dark: "assets/brand/techdragons-logo-escuro.svg"
   icon: "assets/brand/techdragons-icone.svg"
@@ -20,8 +20,6 @@ studio:
   founded: 2024
   founders:
     - { name: "Matheus Veras", handle: "veggi3" }
-    - { name: "Lucas Camillo dos Reis", link: "https://khamilloking.itch.io/" }
-    - { name: "Daniel Marto da Silva", link: "https://frappuberry.itch.io/" }
   logo_credit: "Daniel Marto da Silva"
   location: { pt: "Brasil", en: "Brazil" }  # nunca endereço
   email: "contato@techdragons.dev.br"
@@ -36,14 +34,14 @@ developer:
     pt: "Game Developer / Technical Designer"
     en: "Game Developer / Technical Designer"
   bio_short:  # /c, rodapé da /sobre/
-    pt: "Matheus Veras (veggi3) é game developer, technical designer e cofundador do TechDragons. Cria jogos em Godot e Unity e ferramentas em Python."
-    en: "Matheus Veras (veggi3) is a game developer, technical designer and co-founder of TechDragons, building games in Godot and Unity and tools in Python."
+    pt: "Matheus Veras (veggi3) é game developer, technical designer e fundador do TechDragons. Cria jogos em Godot e Unity e ferramentas em Python."
+    en: "Matheus Veras (veggi3) is a game developer, technical designer and founder of TechDragons, building games in Godot and Unity and tools in Python."
   bio:  # 1ª pessoa, página /sobre/
-    pt: "Sou Matheus Veras, o veggi3, game developer, technical designer e um dos fundadores do TechDragons. Programo gameplay e sistemas em Godot (GDScript) e Unity (C#), e uso Python para criar ferramentas que automatizam o desenvolvimento. Em Immunition, um FPS educativo feito em equipe, cuidei da programação e do som. Para mim, jogar faz parte de ser humano. Estou aberto a vagas (CLT/PJ), freelas e colaborações, e imprensa e criadores de conteúdo são sempre bem-vindos."
-    en: "I'm Matheus Veras, aka veggi3, a game developer, technical designer and one of the co-founders of TechDragons. I program gameplay and systems in Godot (GDScript) and Unity (C#), and use Python to build tools that automate development. On Immunition, an educational FPS made by a small team, I handled programming and sound. To me, playing is part of being human. I'm open to full-time or contract roles, freelance work and collaborations, and press and content creators are always welcome."
+    pt: "Sou Matheus Veras, o veggi3, game developer, technical designer e fundador do TechDragons. Programo gameplay e sistemas em Godot (GDScript) e Unity (C#), e uso Python para criar ferramentas que automatizam o desenvolvimento. Em Immunition, um FPS educativo feito em equipe, cuidei da programação e do som. Para mim, jogar faz parte de ser humano. Estou aberto a vagas (CLT/PJ), freelas e colaborações, e imprensa e criadores de conteúdo são sempre bem-vindos."
+    en: "I'm Matheus Veras, aka veggi3, a game developer, technical designer and the founder of TechDragons. I program gameplay and systems in Godot (GDScript) and Unity (C#), and use Python to build tools that automate development. On Immunition, an educational FPS made by a small team, I handled programming and sound. To me, playing is part of being human. I'm open to full-time or contract roles, freelance work and collaborations, and press and content creators are always welcome."
   bio_third_person:  # press kit
-    pt: "Matheus Veras (veggi3) é game developer e technical designer, e cofundou o TechDragons em 2024 com Lucas Camillo dos Reis e Daniel Marto da Silva. Trabalha com Godot, Unity e Python, e foi responsável pela programação e pelo som de Immunition, um FPS educativo sobre o sistema imunológico."
-    en: "Matheus Veras (veggi3) is a game developer and technical designer who co-founded TechDragons in 2024 with Lucas Camillo dos Reis and Daniel Marto da Silva. Working with Godot, Unity and Python, veggi3 handled programming and sound on Immunition, an educational FPS about the immune system."
+    pt: "Matheus Veras (veggi3) é game developer e technical designer, e fundou o TechDragons em 2024. Trabalha com Godot, Unity e Python, e foi responsável pela programação e pelo som de Immunition, um FPS educativo sobre o sistema imunológico."
+    en: "Matheus Veras (veggi3) is a game developer and technical designer who founded TechDragons in 2024. Working with Godot, Unity and Python, veggi3 handled programming and sound on Immunition, an educational FPS about the immune system."
   avatar: "assets/brand/veggi3-avatar.png"
   skills: ["Godot (GDScript)", "Unity (C#)", "Python"]
   links:
