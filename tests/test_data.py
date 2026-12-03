@@ -44,7 +44,7 @@ def _erro(repo: Path, trecho: str) -> None:
 def test_dados_reais_validos():
     site = load(ROOT)
     assert site.creator.studio.name == "TechDragons"
-    assert [g.slug for g in site.games] == ["immunition"]
+    assert [g.slug for g in site.games] == ["immunition", "higeki-no-fainaru"]
     assert site.warnings == []
 
 
