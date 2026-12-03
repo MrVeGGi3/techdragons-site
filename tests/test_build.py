@@ -245,7 +245,7 @@ def test_press_kit_downloads(site: Path):
     baixaveis = [a["href"] for a in c.find("a") if "download" in a]
     assert any(h.endswith("techdragons-logo.svg") for h in baixaveis)
     assert any(h.endswith("immunition/cover.png") for h in baixaveis)
-    assert sum("screenshots/" in h for h in baixaveis) == 5
+    assert sum("immunition/screenshots/" in h for h in baixaveis) == 5
     for h in baixaveis:
         assert (site / h.lstrip("/")).is_file(), h
     assert "Logo por Daniel Marto da Silva" in html

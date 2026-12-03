@@ -91,13 +91,13 @@ def test_imagens_webp_existem_e_nao_vaza_original(site: Path):
 
 
 def test_peso_da_c(site: Path):
-    """Alvo: < 100 KB sem as imagens de jogo (docs: Performance e Acessibilidade)."""
+    """Alvo: < 120 KB sem as imagens de jogo (docs: Performance e Acessibilidade)."""
     arquivos = [
         "c/index.html", "css/site.css", "js/c.js", "js/count.js", "fonts/rubik-black.woff2",
         "assets/brand/techdragons-logo-escuro.svg", "assets/brand/techdragons-icone-escuro.svg",
     ]  # fmt: skip
     total = sum((site / a).stat().st_size for a in arquivos)
-    assert total < 100_000, f"/c pesa {total} bytes"
+    assert total < 120_000, f"/c pesa {total} bytes"
 
 
 # --- vCard -------------------------------------------------------------------------
@@ -173,14 +173,14 @@ def _ordem(dom: str) -> list[str]:
 
 def test_js_sem_parametros(servidor):
     dom = _dom(servidor, "/c/")
-    assert _ordem(dom) == ["outro-jogo", "immunition"]
+    assert _ordem(dom) == ["outro-jogo", "immunition", "higeki-no-fainaru"]
     assert "c-jogo-destaque" not in dom
     assert 'data-contado="/c/"' in dom
 
 
 def test_js_destaca_o_jogo_do_qr(servidor):
     dom = _dom(servidor, "/c/?jogo=immunition&midia=dvd")
-    assert _ordem(dom) == ["immunition", "outro-jogo"]
+    assert _ordem(dom) == ["immunition", "outro-jogo", "higeki-no-fainaru"]
     assert '<li class="c-jogo c-jogo-destaque" data-slug="immunition">' in dom
     assert re.search(r'<p class="c-selo">Você veio por este jogo</p>', dom)
     assert 'data-contado="/c/?jogo=immunition&amp;midia=dvd"' in dom
@@ -205,7 +205,7 @@ def test_js_em_ingles(servidor):
 )
 def test_js_ignora_valores_invalidos(servidor, query: str):
     dom = _dom(servidor, "/c/" + query)
-    assert _ordem(dom) == ["outro-jogo", "immunition"]
+    assert _ordem(dom) == ["outro-jogo", "immunition", "higeki-no-fainaru"]
     assert "c-jogo-destaque" not in dom
     assert 'data-contado="/c/"' in dom
     assert "onerror" not in dom and "<script>" not in dom

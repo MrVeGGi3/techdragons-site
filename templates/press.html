@@ -85,7 +85,12 @@
     {% if game.logo %}
     {% set l = download(game.logo) %}
     <li class="download">
+      {% if game.logo.endswith(".svg") %}
       <div class="download-previa fundo-escuro"><img src="{{ asset(game.logo) }}" alt="" width="240" height="40" loading="lazy"></div>
+      {% else %}
+      {% set lp = picture(game.logo, [480]) %}
+      <div class="download-previa fundo-escuro"><img src="{{ lp.src }}" alt="" width="{{ lp.width }}" height="{{ lp.height }}" loading="lazy"></div>
+      {% endif %}
       <a href="{{ l.url }}" download>{{ ui.logo_jogo }}</a> <span class="nota">{{ l.formato }}, {{ l.tamanho }}</span>
     </li>
     {% endif %}

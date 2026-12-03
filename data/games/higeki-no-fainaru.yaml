@@ -1,0 +1,53 @@
+# Fonte: ~/Documentos/Higeki-no-Fainaru/Publicacao/ (media.yaml + itch/descricao.html)
+# · docs/02-Conteudo/Jogo - Higeki no Fainaru.md
+# O slug é o ?jogo= do QR impresso pelo SEB (mesmo de Publicacao/media.yaml): NUNCA renomear (ADR-0005).
+slug: "higeki-no-fainaru"
+title: "Higeki no Fainaru"
+featured: true
+order: 2
+status: lancado
+release_year: 2026
+release_month: 12  # dezembro de 2026 (a confirmar)
+platforms: [pc]
+engine: "Godot"
+price: free  # "pague quanto quiser" no itch, a partir de zero; doação em links.donate
+genres: { pt: ["Visual novel", "Ficção científica"], en: ["Visual novel", "Science fiction"] }
+tagline:
+  pt: "Um relógio que não deveria existir."
+  en: "A watch that shouldn't exist."
+description:
+  pt: "O Lapso Final é uma visual novel de ficção científica contada quase inteira de dentro de uma cabeça. Aletéo é um prodígio que enxerga o tempo como um erro de sintaxe no universo, até encontrar um objeto com a assinatura atômica do próprio relógio dele e uma entropia impossível. O horror não é o milagre. É perceber que a parte dele que deveria estar aterrorizada sente êxtase."
+  en: "Final Tragedy is a science-fiction visual novel told almost entirely from inside one head. Emmet is a prodigy who treats time as a syntax error in the universe, until he finds an object that carries the atomic signature of his own watch and an entropy that cannot exist. The horror isn't the miracle. It's noticing that the part of him that should be terrified feels ecstatic."
+controls:
+  pt: "Espaço/Enter/clique avançar · A automático · Tab/Ctrl pular · L histórico · H esconder diálogo · O opções · F5/F9 salvar/carregar rápido · Lapso: botão do relógio (mouse)"
+  en: "Space/Enter/click advance · A auto · Tab/Ctrl skip · L backlog · H hide dialogue · O options · F5/F9 quick save/load · Lapse: watch button (mouse)"
+cover: "assets/games/higeki-no-fainaru/cover.png"
+logo: "assets/games/higeki-no-fainaru/logo.png"
+screenshots:
+  - "assets/games/higeki-no-fainaru/screenshots/01_escada.png"
+  - "assets/games/higeki-no-fainaru/screenshots/02_sombra.png"
+  - "assets/games/higeki-no-fainaru/screenshots/03_lapso.png"
+  - "assets/games/higeki-no-fainaru/screenshots/04_bandejao.png"
+  - "assets/games/higeki-no-fainaru/screenshots/05_mentor.png"
+  - "assets/games/higeki-no-fainaru/screenshots/06_viviane.png"
+features:
+  pt:
+    - "O Lapso: volte o trecho em que está e viva de novo. O jogo nunca diz onde olhar"
+    - "Quatro finais, decididos pelo que você descobriu e pelo que gastou"
+    - "Dublado em português, inglês e japonês"
+    - "Cerca de uma hora na primeira volta; mais para ver todos os finais"
+    - "Vozes, música e imagens geradas com IA"
+  en:
+    - "The Lapse: rewind the beat you are in and live it again. The game never tells you where to look"
+    - "Four endings, decided by what you learned and what you spent"
+    - "Fully voiced in English, Japanese and Portuguese"
+    - "About an hour for a first run; more to see every ending"
+    - "Voices, music and images made with generative AI"
+rating: { age: 12, source: autoclassificacao }  # provisória (Medo, Temas sensíveis)
+links:
+  itch: "https://veggi3.itch.io/higeki-no-fainaru"
+  donate: "https://veggi3.itch.io/higeki-no-fainaru/purchase"
+credits:
+  - name: "Matheus Veras Soares"
+    role: { pt: "Criação, roteiro, design e programação", en: "Creation, writing, design & programming" }
+    link: "https://veggi3.itch.io"
