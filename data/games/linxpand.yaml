@@ -1,0 +1,50 @@
+# Fonte: ~/Documentos/LinXPand/ (Marketing/media.yaml + Docs/Produção/itch.io/)
+# · docs/02-Conteudo/Jogo - LinXPand.md
+# O slug é o ?jogo= do QR impresso pelo SEB (mesmo de Marketing/media.yaml): NUNCA renomear (ADR-0005).
+slug: "linxpand"
+title: "LinXPand"
+featured: true
+order: 3
+status: em-desenvolvimento  # demo v0.2.1 (Casos 00 e 01) no itch
+platforms: [pc, web]
+engine: "Godot"
+price: free  # demo gratuita, sem pagamentos no itch
+genres: { pt: ["Investigação", "Dedução"], en: ["Investigation", "Deduction"] }
+tagline:
+  pt: "Dois detetives, dois métodos opostos, uma Cingapura chuvosa."
+  en: "Two detectives, two opposite methods, one rainy Singapore."
+description:
+  pt: "LinXPand é um jogo de investigação e dedução em que uma dupla de detetives com métodos opostos desvenda crimes numa Cingapura chuvosa. Lin Yi conecta fatos com rigor lógico pelo Link; Plínio Andrade abre hipóteses ousadas pelo Expand. Juntos, eles convergem na Abdução e encaram os suspeitos nos Confrontos, onde cada contradição exposta quebra uma mentira."
+  en: "LinXPand is an investigation and deduction game where a detective duo with opposite methods solves crimes in a rain-soaked Singapore. Lin Yi connects facts with strict logic through Link; Plínio Andrade opens bold hypotheses through Expand. Together they converge in Abduction and face suspects in Confrontations, where every exposed contradiction breaks a lie."
+cover: "assets/games/linxpand/cover.png"
+logo: "assets/games/linxpand/logo.png"
+screenshots:
+  - "assets/games/linxpand/screenshots/01_dossie.png"
+  - "assets/games/linxpand/screenshots/02_calcadao.png"
+  - "assets/games/linxpand/screenshots/03_link.png"
+  - "assets/games/linxpand/screenshots/04_expand.png"
+  - "assets/games/linxpand/screenshots/05_confronto.png"
+version: { number: "0.2.1 (demo)", year: 2026 }
+features:
+  pt:
+    - "Dois detetives, dois métodos: Link conecta os fatos, Expand abre as possibilidades"
+    - "Abdução: junte o raciocínio da dupla para chegar à conclusão"
+    - "Confrontos com os suspeitos, em que cada prova errada custa Foco"
+    - "Demo com dois casos completos: O Nó de Tanjong Pagar e Férias em Mar Aberto"
+    - "Jogue no navegador ou baixe para Windows e Linux; teclado, mouse ou controle"
+    - "Vozes, música e imagens geradas com IA"
+  en:
+    - "Two detectives, two methods: Link connects the facts, Expand opens the possibilities"
+    - "Abduction: combine the duo's reasoning to reach the conclusion"
+    - "Confrontations with suspects, where every wrong piece of evidence costs Focus"
+    - "Demo with two full cases: The Tanjong Pagar Knot and Holiday on Open Water"
+    - "Play in the browser or download for Windows and Linux; keyboard, mouse or gamepad"
+    - "Voices, music and images made with generative AI"
+rating: { age: 14, source: autoclassificacao }  # provisória (Violência)
+links:
+  itch: "https://veggi3.itch.io/linxpand"
+  play_web: "https://veggi3.itch.io/linxpand"
+credits:
+  - name: "Matheus Veras Soares"
+    role: { pt: "Criação, roteiro, design e programação", en: "Creation, writing, design & programming" }
+    link: "https://veggi3.itch.io"
