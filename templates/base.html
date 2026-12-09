@@ -60,6 +60,7 @@
     {% if studio.links.support and studio.links.support.kofi %}<li><a class="link-icone" href="{{ studio.links.support.kofi }}">{{ icone("kofi") }}Ko-fi</a></li>{% endif %}
     <li><a href="{{ url('/press/') }}">{{ ui.press }}</a></li>
     <li><a href="{{ url('/privacidade/') }}">{{ ui.privacidade }}</a></li>
+    <li><a href="{{ url('/termos/') }}">{{ ui.termos }}</a></li>
   </ul>
   <p>© {{ studio.founded }}–{{ ano }} {{ studio.name }} · {{ ui.rodape_feito }} · {{ ui.logo_por }} {{ studio.logo_credit }}</p>
 </footer>
