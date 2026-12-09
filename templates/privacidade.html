@@ -4,7 +4,7 @@
 <article class="texto-longo">
 <h1>{{ ui.privacidade_titulo }}</h1>
 {% if lang.code == "pt" %}
-<p class="nota">{{ ui.atualizado_em }} 30/11/2026.</p>
+<p class="nota">{{ ui.atualizado_em }} 09/12/2026.</p>
 
 <h2>Resumo</h2>
 <p>Este site não usa cookies, não tem formulários nem login e não pede nenhum dado seu.</p>
@@ -25,10 +25,19 @@
 <h2>E-mail</h2>
 <p>Se você escrever para {{ studio.email | entidades }}, a mensagem passa pelo <a href="https://improvmx.com">ImprovMX</a>, que a encaminha para a caixa de e-mail do responsável, e é usada só para responder. Não vendemos nem compartilhamos endereços.</p>
 
+<h2 id="publicacao">Ferramenta de publicação nas redes</h2>
+<p>O estúdio usa uma ferramenta própria, o <strong>seb-publish</strong>, para enviar os próprios vídeos às próprias contas no YouTube, no LinkedIn e no TikTok. Ela não é oferecida ao público e só é usada pelo responsável do estúdio, no computador dele.</p>
+<ul class="lista">
+  <li>Ela acessa apenas as contas do estúdio, com as permissões pedidas no login de cada rede: dados básicos do perfil (nome e identificador) e envio de vídeos ou rascunhos.</li>
+  <li>Os tokens de acesso ficam só no computador do responsável. Nada é guardado em servidor nosso nem compartilhado com terceiros.</li>
+  <li>Ela não coleta nem guarda dados de outras pessoas, como seguidores, comentários ou mensagens.</li>
+  <li>O acesso pode ser revogado a qualquer momento nas configurações de cada rede.</li>
+</ul>
+
 <h2>Seus direitos</h2>
 <p>Pela LGPD, você pode pedir informações sobre seus dados ou a exclusão deles pelo e-mail acima.</p>
 {% else %}
-<p class="nota">{{ ui.atualizado_em }} November 30, 2026.</p>
+<p class="nota">{{ ui.atualizado_em }} December 9, 2026.</p>
 
 <h2>Summary</h2>
 <p>This site uses no cookies, has no forms or logins and does not ask for any of your data.</p>
@@ -48,6 +57,15 @@
 
 <h2>Email</h2>
 <p>If you write to {{ studio.email | entidades }}, your message goes through <a href="https://improvmx.com">ImprovMX</a>, which forwards it to the owner's inbox, and is only used to reply. We never sell or share addresses.</p>
+
+<h2 id="publicacao">Social media publishing tool</h2>
+<p>The studio uses its own tool, <strong>seb-publish</strong>, to upload its own videos to its own YouTube, LinkedIn and TikTok accounts. It is not offered to the public and is only used by the studio's owner, on their own computer.</p>
+<ul class="lista">
+  <li>It only accesses the studio's accounts, with the permissions requested at each network's login: basic profile data (name and identifier) and uploading videos or drafts.</li>
+  <li>Access tokens are kept only on the owner's computer. Nothing is stored on any server of ours or shared with third parties.</li>
+  <li>It does not collect or store data about other people, such as followers, comments or messages.</li>
+  <li>Access can be revoked at any time in each network's settings.</li>
+</ul>
 
 <h2>Your rights</h2>
 <p>Under Brazil's LGPD, you can ask about your data or request its deletion at the email above.</p>

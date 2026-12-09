@@ -168,7 +168,7 @@ def test_cli_build(tmp_path: Path, capsys):
 
 # --- páginas do site -------------------------------------------------------------------
 
-PAGINAS = ["", "jogos/", "jogos/immunition/", "sobre/", "contato/", "press/", "privacidade/", "c/"]
+PAGINAS = ["", "jogos/", "jogos/immunition/", "sobre/", "contato/", "press/", "privacidade/", "termos/", "c/"]
 
 
 def _html(site: Path, rel: str) -> str:

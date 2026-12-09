@@ -32,6 +32,7 @@ UI: dict[str, dict[str, str]] = {
         "press": "Press kit",
         "contato": "Contato",
         "privacidade": "Privacidade",
+        "termos": "Termos",
         "trocar_idioma": "English",
         "trocar_idioma_aria": "Read this page in English",
         "rodape_feito": "Feito no Brasil",
@@ -62,6 +63,7 @@ UI: dict[str, dict[str, str]] = {
         "press": "Press kit",
         "contato": "Contact",
         "privacidade": "Privacy",
+        "termos": "Terms",
         "trocar_idioma": "Português",
         "trocar_idioma_aria": "Ler esta página em português",
         "rodape_feito": "Made in Brazil",
@@ -85,7 +87,7 @@ UI: dict[str, dict[str, str]] = {
     },
 }
 
-# Páginas (jogo, sobre, contato, press, privacidade, 404)
+# Páginas (jogo, sobre, contato, press, privacidade, termos, 404)
 _PAGINAS: dict[str, tuple[str, str]] = {
     "jogos_titulo": ("Nossos jogos", "Our games"),
     "sobre_estudio": ("Sobre o estúdio", "About the studio"),
@@ -150,6 +152,7 @@ _PAGINAS: dict[str, tuple[str, str]] = {
     "politica_uso": ("Política de uso", "Usage policy"),
     "creditos": ("Créditos", "Credits"),
     "privacidade_titulo": ("Aviso de privacidade", "Privacy notice"),
+    "termos_titulo": ("Termos de uso", "Terms of use"),
     "atualizado_em": ("Atualizado em", "Updated on"),
 }
 for _k, (_pt, _en) in _PAGINAS.items():

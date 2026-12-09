@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{# docs: Mapa do Site. Termos do site e da ferramenta de publicação; atualizar a data ao mudar o texto. #}
+{% block main %}
+<article class="texto-longo">
+<h1>{{ ui.termos_titulo }}</h1>
+{% if lang.code == "pt" %}
+<p class="nota">{{ ui.atualizado_em }} 09/12/2026.</p>
+
+<h2>Sobre este site</h2>
+<p>Este é o site do estúdio TechDragons, mantido por Matheus Veras. Ele apresenta os jogos do estúdio e não vende nada nem pede cadastro.</p>
+
+<h2>Conteúdo</h2>
+<p>Textos, imagens, logos e jogos pertencem ao estúdio ou aos autores creditados em cada página. O material do <a href="{{ url('/press/') }}">press kit</a> pode ser usado em matérias e vídeos sobre os jogos, como descrito na política de uso de lá. Para outros usos, escreva para <a href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ studio.email | entidades }}</a>.</p>
+
+<h2>Links externos</h2>
+<p>Os links para itch.io, Ko-fi, YouTube, GitHub, LinkedIn e outras plataformas levam a serviços com termos próprios, pelos quais não respondemos.</p>
+
+<h2>Ferramenta de publicação nas redes</h2>
+<p>O <strong>seb-publish</strong> é uma ferramenta interna do estúdio, usada só pelo responsável para enviar os próprios vídeos às próprias contas no YouTube, no LinkedIn e no TikTok. Ela não é oferecida a outras pessoas e segue os termos de cada plataforma. Os dados que ela acessa estão descritos no <a href="{{ url('/privacidade/') }}#publicacao">aviso de privacidade</a>.</p>
+
+<h2>Garantia</h2>
+<p>O site e os jogos gratuitos são oferecidos como estão, sem garantia de funcionamento contínuo.</p>
+
+<h2>Contato e lei aplicável</h2>
+<p>Dúvidas: <a href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ studio.email | entidades }}</a>. Estes termos seguem a lei brasileira.</p>
+{% else %}
+<p class="nota">{{ ui.atualizado_em }} December 9, 2026.</p>
+
+<h2>About this site</h2>
+<p>This is the website of the TechDragons studio, run by Matheus Veras. It presents the studio's games, sells nothing and asks for no sign-up.</p>
+
+<h2>Content</h2>
+<p>Texts, images, logos and games belong to the studio or to the authors credited on each page. The <a href="{{ url('/press/') }}">press kit</a> material may be used in articles and videos about the games, as described in its usage policy. For other uses, write to <a href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ studio.email | entidades }}</a>.</p>
+
+<h2>External links</h2>
+<p>Links to itch.io, Ko-fi, YouTube, GitHub, LinkedIn and other platforms lead to services with their own terms, for which we are not responsible.</p>
+
+<h2>Social media publishing tool</h2>
+<p><strong>seb-publish</strong> is an internal tool of the studio, used only by its owner to upload the studio's own videos to its own YouTube, LinkedIn and TikTok accounts. It is not offered to anyone else and follows each platform's terms. The data it accesses is described in the <a href="{{ url('/privacidade/') }}#publicacao">privacy notice</a>.</p>
+
+<h2>Warranty</h2>
+<p>The site and the free games are provided as is, with no guarantee of continuous operation.</p>
+
+<h2>Contact and governing law</h2>
+<p>Questions: <a href="{{ ('mailto:' ~ studio.email) | entidades }}">{{ studio.email | entidades }}</a>. These terms are governed by Brazilian law.</p>
+{% endif %}
+</article>
+{% endblock %}
