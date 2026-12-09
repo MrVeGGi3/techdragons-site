@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{# Retorno do login do app do TikTok (seb-publish, no SolidExperienceBuilder). O portal do
+   TikTok não aceita localhost como redirect URI, então o login volta para cá: o dev copia o
+   endereço da barra e cola no terminal. Sem contagem de visitas, para o código da URL não
+   ir para o GoatCounter. O código sozinho não serve: o login usa PKCE. #}
+{% block analytics %}{% endblock %}
+{% block main %}
+<article class="texto-longo">
+<h1>{{ ui.tiktok_retorno_titulo }}</h1>
+<p>Copie o endereço completo desta página, na barra do navegador, e cole no terminal onde o <code>seb-publish --login tiktok</code> está esperando. Depois pode fechar esta aba.</p>
+<p lang="en">Copy this page's full address from the browser bar and paste it into the terminal where <code>seb-publish --login tiktok</code> is waiting. Then you can close this tab.</p>
+<p class="nota">Ferramenta interna do estúdio. Veja o <a href="/privacidade/#publicacao">aviso de privacidade</a>.</p>
+</article>
+{% endblock %}

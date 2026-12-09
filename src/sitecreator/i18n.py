@@ -153,6 +153,7 @@ _PAGINAS: dict[str, tuple[str, str]] = {
     "creditos": ("Créditos", "Credits"),
     "privacidade_titulo": ("Aviso de privacidade", "Privacy notice"),
     "termos_titulo": ("Termos de uso", "Terms of use"),
+    "tiktok_retorno_titulo": ("Login do TikTok concluído", "TikTok login done"),
     "atualizado_em": ("Atualizado em", "Updated on"),
 }
 for _k, (_pt, _en) in _PAGINAS.items():

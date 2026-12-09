@@ -203,6 +203,13 @@ class Builder:
             Page("/press/", "press.html", section="press", title="press"),
             Page("/privacidade/", "privacidade.html", title="privacidade_titulo"),
             Page("/termos/", "termos.html", title="termos_titulo"),
+            Page(
+                "/tiktok/retorno/",
+                "tiktok_retorno.html",
+                noindex=True,
+                title="tiktok_retorno_titulo",
+                langs=(PT,),
+            ),
             Page("/404.html", "404.html", noindex=True, title="nao_encontrada", langs=(PT,)),
         ]
         for g in self.site.games:

@@ -249,6 +249,13 @@ def test_privacidade_cita_os_servicos(site: Path):
             assert servico in html, (rel, servico)
 
 
+def test_retorno_do_tiktok_sem_contagem(site: Path):
+    html = _html(site, "tiktok/retorno/index.html")
+    assert '<meta name="robots" content="noindex, follow">' in html
+    assert "count.js" not in html, "o código do login não pode ir para o GoatCounter"
+    assert "seb-publish --login tiktok" in html
+
+
 def test_press_kit_downloads(site: Path):
     html = _html(site, "press/index.html")
     c = _parse(site / "press/index.html")
